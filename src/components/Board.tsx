@@ -9,6 +9,7 @@ export interface BoardProps {
   fen: string;
   orientation?: Color;
   coords?: boolean;
+  highlight?: string[];
   mode?: 'view' | 'move' | 'square';
   movableColor?: Color;
   dests?: Map<string, string[]>;
@@ -22,6 +23,7 @@ export function Board({
   fen,
   orientation = 'white',
   coords = false,
+  highlight,
   mode = 'view',
   movableColor = 'white',
   dests,
@@ -38,10 +40,13 @@ export function Board({
   const destKey = dests
     ? Array.from(dests.entries()).map(([from, to]) => `${from}:${to.join(',')}`).sort().join('|')
     : '';
+  const highlightKey = (highlight ?? []).join(',');
 
   useEffect(() => {
     const el = elRef.current;
     if (!el) return;
+    const customHighlight = new Map<Key, string>();
+    for (const sq of highlight ?? []) customHighlight.set(sq as Key, 'hint-square');
     const config: Config = {
       fen,
       orientation,
@@ -49,7 +54,7 @@ export function Board({
       coordinatesOnSquares: coords,
       viewOnly: mode !== 'move',
       animation: { enabled: mode === 'move', duration: 180 },
-      highlight: { lastMove: true, check: true },
+      highlight: { lastMove: true, check: true, custom: customHighlight },
       drawable: { enabled: false },
     };
     if (mode === 'move') {
@@ -83,7 +88,7 @@ export function Board({
     };
     // destKey résume dests pour éviter de recréer l'échiquier à chaque rendu
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fen, orientation, coords, mode, movableColor, destKey, resetKey]);
+  }, [fen, orientation, coords, highlightKey, mode, movableColor, destKey, resetKey]);
 
   useEffect(() => {
     const ground = groundRef.current;

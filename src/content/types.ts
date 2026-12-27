@@ -6,6 +6,7 @@ interface ExerciseBase {
   fen?: string;
   orientation?: Color;
   coords?: boolean;
+  highlight?: string[];
   hint?: string;
   explanation: string;
 }

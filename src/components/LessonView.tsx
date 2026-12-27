@@ -198,6 +198,7 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
                 fen={boardFen ?? exercise.fen}
                 orientation={exercise.orientation ?? 'white'}
                 coords={exercise.coords ?? false}
+                highlight={exercise.highlight}
                 mode={exercise.kind === 'move' ? (solved ? 'view' : 'move') : exercise.kind === 'square' ? 'square' : 'view'}
                 movableColor={moveInfo?.color ?? 'white'}
                 dests={moveInfo?.dests}

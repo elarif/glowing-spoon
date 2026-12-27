@@ -23,9 +23,9 @@ describe('contenu des chapitres', () => {
     for (const ex of allExercises()) {
       expect(ex.prompt.length, ex.id).toBeGreaterThan(3);
       expect(ex.explanation.length, ex.id).toBeGreaterThan(10);
-      if (ex.fen) {
-        expect(() => new Chess(ex.fen), `${ex.id} FEN`).not.toThrow();
-      }
+      expect(ex.fen, `${ex.id} doit avoir un échiquier`).toBeTruthy();
+      expect(() => new Chess(ex.fen!), `${ex.id} FEN`).not.toThrow();
+      for (const sq of ex.highlight ?? []) expect(squareOk(sq), `${ex.id} highlight ${sq}`).toBe(true);
       if (ex.kind === 'qcm') {
         expect(ex.options.length, ex.id).toBeGreaterThanOrEqual(2);
         expect(ex.answer, ex.id).toBeGreaterThanOrEqual(0);
