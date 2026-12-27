@@ -426,3 +426,34 @@ fieldset.avatar-group legend { font-weight: 700; padding: 0; margin-bottom: .35r
   .avatar-preview { width: 100%; }
   .profile-form { padding: .9rem .85rem 1rem; }
 }
+
+/* Défis aléatoires */
+.defis-view .barre { margin: .2rem 0 .9rem; }
+.defi { padding: 1rem 1.2rem 1.2rem; max-width: 900px; margin: 0 auto; }
+.defi-entete { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.defi-entete h2 { margin: 0; }
+.defi-corps { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: flex-start; }
+.defi-zone { flex: 1 1 260px; min-width: 0; }
+.defi-actions { display: flex; gap: .55rem; flex-wrap: wrap; margin: .6rem 0; }
+.defi-revelation { font-size: .93rem; margin: .3rem 0 .2rem; color: var(--texte); }
+.feedback.info { background: var(--bleu-clair); color: #2c4f8f; }
+.site-header nav { display: flex; gap: .9rem; align-items: center; }
+@media (max-width: 620px) {
+  .site-header nav { gap: .5rem; font-size: .86rem; }
+  .defi { padding: .9rem .85rem 1rem; }
+}
+
+.barre { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.barre button {
+  font: inherit;
+  font-weight: 700;
+  padding: .48rem .9rem;
+  border-radius: 10px;
+  border: 1px solid var(--bord);
+  background: #fff;
+  color: var(--texte);
+  cursor: pointer;
+}
+.barre button[aria-pressed="true"] { background: var(--vert); border-color: var(--vert); color: #fff; }
+
+.btn:disabled { opacity: .55; cursor: default; }

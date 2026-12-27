@@ -20,12 +20,13 @@ export function HomeView({ progress }: HomeViewProps) {
           <p class="eyebrow">Échecs dès 8 ans</p>
           <h1>Apprendre les échecs pas à pas</h1>
           <p class="lead">
-            Découvre les pièces, les règles spéciales et les mats de base avec des exercices courts et des échiquiers interactifs.
+            Découvre les pièces, les règles, les mats, les tactiques et les premiers plans avec des exercices courts et des échiquiers interactifs.
           </p>
           <div class="actions">
             <a class="btn primary" href={`#/lecon/${firstIncomplete.lesson.id}`}>
               {doneLessons === 0 ? 'Commencer' : doneLessons < lessons.length ? 'Continuer' : 'Revoir une leçon'}
             </a>
+            <a class="btn" href="#/defis">Défis aléatoires</a>
             {doneLessons > 0 && <span class="hero-stat">{doneLessons} / {lessons.length} leçons · {stars} étoiles</span>}
           </div>
         </div>
@@ -63,14 +64,6 @@ export function HomeView({ progress }: HomeViewProps) {
             </a>
           );
         })}
-        <div class="chapter-card card soon" aria-label="Chapitre à venir">
-          <div class="chapter-number">3</div>
-          <div class="chapter-body">
-            <h3>Les tactiques</h3>
-            <p>Fourchettes, clouages et mats en un coup. Bientôt disponible.</p>
-            <span class="pill">À venir</span>
-          </div>
-        </div>
       </div>
 
       <div class="method card">

@@ -2,15 +2,27 @@
 
 PWA statique pour apprendre les échecs aux enfants : leçons courtes, échiquiers interactifs, exercices corrigés et progression locale. Fonctionne hors ligne et se déploie sur GitHub Pages.
 
-## État actuel : le socle
+## État actuel : 9 chapitres
 
-- **Chapitre 1 — Le plateau et les pièces** (8 leçons, 26 exercices) : l'échiquier, le pion, le cavalier, le fou, la tour, la dame, le roi, la valeur des pièces et les captures.
-- **Chapitre 2 — Les règles spéciales** (5 leçons, 18 exercices) : roque, prise en passant, promotion, échec / mat / pat, parties nulles et notation.
+Le découpage complet et les objectifs pédagogiques sont dans **[PLAN.md](PLAN.md)**. Total : **9 chapitres, 49 leçons, 197 exercices**, tous illustrés par un échiquier et validés par `chess.js`.
+
+- **Chapitre 1 — Le plateau et les pièces** (8 leçons, 26 exercices)
+- **Chapitre 2 — Les règles spéciales** (5 leçons, 18 exercices)
+- **Chapitre 3 — Échec, défense et tactiques de base** (6 leçons, 22 exercices)
+- **Chapitre 4 — Reconnaître les mats** (5 leçons, 33 exercices, les 33 positions vérifiées du catalogue)
+- **Chapitre 5 — Fabriquer et générer un mat** (4 leçons, 16 exercices)
+- **Chapitre 6 — Trouver le mat en 1** (5 leçons, 20 exercices, solution unique vérifiée)
+- **Chapitre 7 — Stratégie et plan de jeu** (6 leçons, 22 exercices)
+- **Chapitre 8 — Fins de partie** (5 leçons, 20 exercices)
+- **Chapitre 9 — Jouer, analyser et progresser** (5 leçons, 20 exercices)
+
+Autres fonctionnalités :
+
+- **Défis aléatoires** (`#/defis`) : générateur de positions « mat ou pas mat ? » et « trouve le mat en 1 » à partir de motifs vérifiés et de symétries légales ; solutions uniques contrôlées par `chess.js`.
 - Trois types d'exercices : QCM, déplacement d'une pièce sur l'échiquier, clic sur une case.
+- **Profils locaux** : plusieurs enfants sur le même appareil, chacun avec son avatar et sa progression séparée.
 - Étoiles par leçon (3 si aucune erreur, 2 pour une erreur, 1 sinon) et progression sauvegardée dans le navigateur.
-- PWA installable : manifest, icônes, service worker Workbox qui précache l'application.
-- Identifiant de commit affiché en bas de page : double-clic (ou touche sur mobile) pour forcer la mise à jour et recharger l'application.
-- **Profils locaux** : plusieurs enfants sur le même appareil, chacun avec son avatar et sa progression séparée (étoiles et leçons). Les avatars sont des SVG originaux générés par l'application, inspirés des pièces d'échecs.
+- PWA installable et hors ligne, mise à jour par double-clic sur le commit en pied de page.
 
 ## Démarrer
 
@@ -56,21 +68,27 @@ src/
   styles.css            styles de l'application
   content/
     types.ts            schéma Leçon / Chapitre / Exercice
-    chapter1.ts         chapitre 1
-    chapter2.ts         chapitre 2
+    chapter1.ts … chapter9.ts   les 9 chapitres
+    mateTemplates.ts    les 33 positions vérifiées pour le générateur
+    mateInOneBank.ts    banque de puzzles de mat en 1 (symétries)
     index.ts            liste des chapitres et navigation entre leçons
   avatars.ts            pièces, palettes, fonds et générateur d'avatars
   components/
     Board.tsx           enveloppe Chessground (lecture, déplacement, clic sur case)
     Avatar.tsx          rendu SVG des avatars
     ProfilesView.tsx    création, choix, modification et suppression des profils
+    DefisView.tsx       défis aléatoires (mat en 1, mat ou pas)
     HomeView.tsx        accueil, chapitres, progression
     ChapterView.tsx     liste des leçons d'un chapitre
     LessonView.tsx      exercices, correction, étoiles
   lib/chess.ts          aides chess.js : coups légaux, application d'un coup UCI, échec/mat/pat
+  lib/generator.ts      générateur « mat ou pas » et « mat en 1 » par symétries légales
   state/progress.ts     étoiles par leçon (fonctions de base)
   state/profiles.ts     profils locaux et progression par profil
 tests/content.test.ts   vérifie les FEN, les réponses et les règles
+tests/plan-coverage.test.ts   vérifie la couverture des 9 chapitres et les solutions
+tests/profiles.test.ts  profils, progression et avatars
+tests/generator.test.ts générateur et symétries
 public/                 icônes et favicon
 ```
 
@@ -97,6 +115,6 @@ Code de l'application : **GPL-3.0-or-later** (voir `LICENSE`), car le projet uti
 
 ## Prochaines étapes
 
-- Chapitre 4 : reconnaître les mats, à partir du catalogue de 33 positions déjà vérifiées (`../echecs-enfants/positions.json`).
-- Chapitre 5 : fabriquer un mat avec des contraintes.
-- Chapitre 6 : mat en 1, avec banque Lichess CC0 filtrée et générateur local validé par chess.js.
+- Importer une banque de puzzles Lichess CC0 filtrée au build (thèmes `mateIn1`, `backRankMate`, etc.) pour compléter le générateur local.
+- Export/import de profils et éventuellement mode deux joueurs local.
+- Tests visuels Firefox/mobile et audit d'accessibilité.

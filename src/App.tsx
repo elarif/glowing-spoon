@@ -8,6 +8,7 @@ import { ChapterView } from './components/ChapterView';
 import { LessonView } from './components/LessonView';
 import { ProfilesView } from './components/ProfilesView';
 import { Avatar } from './components/Avatar';
+import { DefisView } from './components/DefisView';
 
 const UPDATE_HINT = 'Double-clique pour mettre à jour l’application';
 const UPDATE_HINT_TOUCH = 'Touche pour mettre à jour l’application';
@@ -95,7 +96,9 @@ export function App() {
   const stars = activeProfile ? totalStars(activeProfile.progress) : 0;
 
   let content;
-  if (route.name === 'profiles' || !activeProfile) {
+  if (route.name === 'defis' && activeProfile) {
+    content = <DefisView />;
+  } else if (route.name === 'profiles' || !activeProfile) {
     content = <ProfilesView state={profilesState} onChange={applyProfiles} />;
   } else if (route.name === 'chapter') {
     const chapter = findChapter(route.chapterId);
@@ -145,6 +148,7 @@ export function App() {
           </a>
           <nav aria-label="Navigation principale">
             <a href="#/">Accueil</a>
+            {activeProfile && <a href="#/defis">Défis</a>}
           </nav>
           <div class="stars-chip" title="Étoiles gagnées">★ {stars}</div>
           {activeProfile && (

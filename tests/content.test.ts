@@ -38,8 +38,8 @@ describe('contenu des chapitres', () => {
       } else {
         expect(ex.fen, ex.id).toBeTruthy();
         expect(ex.answers.length, ex.id).toBeGreaterThan(0);
-        const game = new Chess(ex.fen);
         for (const uci of ex.answers) {
+          const game = new Chess(ex.fen);
           const from = uci.slice(0, 2);
           const to = uci.slice(2, 4);
           const promotion = uci.length > 4 ? uci[4] : undefined;
@@ -78,7 +78,8 @@ describe('contenu des chapitres', () => {
 
   it('enchaîne les leçons correctement', () => {
     expect(nextLessonAfter('1-1')?.lesson.id).toBe('1-2');
-    expect(nextLessonAfter('2-5')).toBeUndefined();
+    expect(nextLessonAfter('2-5')?.lesson.id).toBe('3-1');
+    expect(nextLessonAfter('9-5')).toBeUndefined();
   });
 });
 
@@ -113,5 +114,6 @@ describe('progression et routage', () => {
     expect(parseHash('#/chapitre/2')).toEqual({ name: 'chapter', chapterId: '2' });
     expect(parseHash('#/lecon/1-3')).toEqual({ name: 'lesson', lessonId: '1-3' });
     expect(parseHash('#/profils')).toEqual({ name: 'profiles' });
+    expect(parseHash('#/defis')).toEqual({ name: 'defis' });
   });
 });
