@@ -1,0 +1,80 @@
+# Petit Roi — apprendre les échecs dès 8 ans
+
+PWA statique pour apprendre les échecs aux enfants : leçons courtes, échiquiers interactifs, exercices corrigés et progression locale. Fonctionne hors ligne et se déploie sur GitHub Pages.
+
+## État actuel : le socle
+
+- **Chapitre 1 — Le plateau et les pièces** (8 leçons, 26 exercices) : l'échiquier, le pion, le cavalier, le fou, la tour, la dame, le roi, la valeur des pièces et les captures.
+- **Chapitre 2 — Les règles spéciales** (5 leçons, 18 exercices) : roque, prise en passant, promotion, échec / mat / pat, parties nulles et notation.
+- Trois types d'exercices : QCM, déplacement d'une pièce sur l'échiquier, clic sur une case.
+- Étoiles par leçon (3 si aucune erreur, 2 pour une erreur, 1 sinon) et progression sauvegardée dans le navigateur.
+- PWA installable : manifest, icônes, service worker Workbox qui précache l'application.
+
+## Démarrer
+
+```bash
+npm install
+npm run dev       # développement, http://localhost:5173/glowing-spoon/
+npm test          # validation du contenu et des règles avec chess.js
+npm run build     # vérifie TypeScript puis produit dist/
+npm run preview   # sert dist/, http://localhost:4173/glowing-spoon/
+```
+
+## Déploiement sur GitHub Pages
+
+1. Dans le dépôt GitHub `elarif/glowing-spoon`, va dans **Settings → Pages** et choisis **Source : GitHub Actions**.
+2. Pousse sur `main`. Le workflow `.github/workflows/deploy.yml` installe, teste, construit et publie `dist/` sur GitHub Pages.
+3. L'application sera servie sur `https://elarif.github.io/glowing-spoon/`.
+
+Le chemin de base `/glowing-spoon/` est défini dans `vite.config.ts` (`base`, `start_url`, `scope` et `navigateFallback`). Si le dépôt est renommé, mets ces quatre valeurs à jour.
+
+## Structure
+
+```text
+src/
+  main.tsx              point d'entrée, importe Chessground et les styles
+  App.tsx               routage par hash (#/, #/chapitre/1, #/lecon/1-1), en-tête et progression
+  router.ts             analyse des routes
+  styles.css            styles de l'application
+  content/
+    types.ts            schéma Leçon / Chapitre / Exercice
+    chapter1.ts         chapitre 1
+    chapter2.ts         chapitre 2
+    index.ts            liste des chapitres et navigation entre leçons
+  components/
+    Board.tsx           enveloppe Chessground (lecture, déplacement, clic sur case)
+    HomeView.tsx        accueil, chapitres, progression
+    ChapterView.tsx     liste des leçons d'un chapitre
+    LessonView.tsx      exercices, correction, étoiles
+  lib/chess.ts          aides chess.js : coups légaux, application d'un coup UCI, échec/mat/pat
+  state/progress.ts     sauvegarde locale des étoiles
+tests/content.test.ts   vérifie les FEN, les réponses et les règles
+public/                 icônes et favicon
+```
+
+## Ajouter une leçon ou un exercice
+
+Tout le contenu est dans `src/content/chapter1.ts` et `src/content/chapter2.ts`. Un exercice est l'un des trois types :
+
+- `qcm` : `options` et `answer` (index de la bonne réponse), avec un `fen` facultatif pour afficher un échiquier.
+- `move` : `fen`, `answers` (coups UCI acceptés, par exemple `e2e4`, `e1g1`, `b7b8q`), `from` facultatif pour n'autoriser qu'une pièce, `promotion` facultatif.
+- `square` : `fen` et `answers` (cases à cliquer).
+
+Chaque exercice a un `prompt`, un `explanation` et éventuellement un `hint`. `npm test` vérifie que chaque FEN est valide, que chaque réponse est légale et que les positions d'échec/mat/pat sont bien classées. Les exercices de déplacement utilisent les coups légaux calculés par `chess.js` : une réponse UCI doit être un coup légal dans la position.
+
+## Pile technique
+
+- Vite 8, TypeScript, Preact 11
+- Chessground 9.2.1 pour les échiquiers, chess.js 1.4 pour les règles
+- vite-plugin-pwa (Workbox) pour le manifest et le service worker
+- Vitest pour les tests
+
+## Licence et attribution
+
+Code de l'application : **GPL-3.0-or-later** (voir `LICENSE`), car le projet utilise Chessground 9.2.1 (Lichess, GPL-3.0-or-later). Les pièces cburnett sont de Colin M.L. Burnett. Le dépôt public doit rester sous licence GPL compatible.
+
+## Prochaines étapes
+
+- Chapitre 4 : reconnaître les mats, à partir du catalogue de 33 positions déjà vérifiées (`../echecs-enfants/positions.json`).
+- Chapitre 5 : fabriquer un mat avec des contraintes.
+- Chapitre 6 : mat en 1, avec banque Lichess CC0 filtrée et générateur local validé par chess.js.

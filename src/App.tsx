@@ -1,0 +1,74 @@
+import { useEffect, useState } from 'preact/hooks';
+import { findChapter, findLesson } from './content';
+import { parseHash, type Route } from './router';
+import { loadProgress, recordLesson, totalStars, type Progress } from './state/progress';
+import { HomeView } from './components/HomeView';
+import { ChapterView } from './components/ChapterView';
+import { LessonView } from './components/LessonView';
+
+export function App() {
+  const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
+  const [progress, setProgress] = useState<Progress>(() => loadProgress());
+
+  useEffect(() => {
+    const onHash = () => {
+      setRoute(parseHash(window.location.hash));
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  const stars = totalStars(progress);
+
+  let content;
+  if (route.name === 'chapter') {
+    const chapter = findChapter(route.chapterId);
+    content = chapter ? <ChapterView chapter={chapter} progress={progress} /> : <HomeView progress={progress} />;
+  } else if (route.name === 'lesson') {
+    const found = findLesson(route.lessonId);
+    content = found ? (
+      <LessonView
+        key={found.lesson.id}
+        chapter={found.chapter}
+        lesson={found.lesson}
+        onComplete={(lessonStars) => {
+          setProgress((p) => recordLesson(p, found.lesson.id, lessonStars));
+        }}
+      />
+    ) : (
+      <HomeView progress={progress} />
+    );
+  } else {
+    content = <HomeView progress={progress} />;
+  }
+
+  return (
+    <>
+      <header class="site-header">
+        <div class="site-header-inner">
+          <a class="brand" href="#/">
+            <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+              <rect width="64" height="64" rx="13" fill="#2f6f57" />
+              <path d="M12 45h40v8H12z" fill="#f7f3e9" />
+              <path d="M14 40 17 21l9 8 6-13 6 13 9-8 3 19z" fill="#f7f3e9" />
+              <circle cx="17" cy="20" r="4" fill="#f0c04a" />
+              <circle cx="32" cy="15" r="4.5" fill="#f0c04a" />
+              <circle cx="47" cy="20" r="4" fill="#f0c04a" />
+            </svg>
+            <span>Petit Roi</span>
+          </a>
+          <nav aria-label="Navigation principale">
+            <a href="#/">Accueil</a>
+          </nav>
+          <div class="stars-chip" title="Étoiles gagnées">★ {stars}</div>
+        </div>
+      </header>
+      <main class="container">{content}</main>
+      <footer class="site-footer">
+        <p>Petit Roi · apprendre les échecs dès 8 ans · fonctionne hors ligne · <a href="https://github.com/elarif/glowing-spoon">code source</a> (GPL-3.0-or-later)</p>
+        <p>Échiquiers : Chessground (Lichess, GPL-3.0-or-later), pièces cburnett.</p>
+      </footer>
+    </>
+  );
+}

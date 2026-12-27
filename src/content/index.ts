@@ -1,0 +1,37 @@
+import { chapter1 } from './chapter1';
+import { chapter2 } from './chapter2';
+import type { Chapter, Exercise, Lesson } from './types';
+
+export const chapters: Chapter[] = [chapter1, chapter2];
+
+export function findChapter(id: string): Chapter | undefined {
+  return chapters.find((c) => c.id === id || String(c.number) === id);
+}
+
+export function findLesson(id: string): { chapter: Chapter; lesson: Lesson } | undefined {
+  for (const chapter of chapters) {
+    const lesson = chapter.lessons.find((l) => l.id === id);
+    if (lesson) return { chapter, lesson };
+  }
+  return undefined;
+}
+
+export function countExercises(): number {
+  return chapters.reduce((n, c) => n + c.lessons.reduce((m, l) => m + l.exercises.length, 0), 0);
+}
+
+export function allExercises(): Exercise[] {
+  return chapters.flatMap((c) => c.lessons.flatMap((l) => l.exercises));
+}
+
+export type { Chapter, Exercise, Lesson };
+
+export function allLessons(): Array<{ chapter: Chapter; lesson: Lesson }> {
+  return chapters.flatMap((chapter) => chapter.lessons.map((lesson) => ({ chapter, lesson })));
+}
+
+export function nextLessonAfter(lessonId: string): { chapter: Chapter; lesson: Lesson } | undefined {
+  const list = allLessons();
+  const i = list.findIndex((x) => x.lesson.id === lessonId);
+  return i >= 0 ? list[i + 1] : undefined;
+}
