@@ -28,16 +28,24 @@ export function saveProgress(progress: Progress): void {
   }
 }
 
-export function recordLesson(progress: Progress, lessonId: string, stars: number): Progress {
+export function withLesson(progress: Progress, lessonId: string, stars: number): Progress {
   const prev = progress.lessons[lessonId];
-  const next: Progress = {
+  return {
     lessons: {
       ...progress.lessons,
       [lessonId]: { done: true, stars: Math.max(stars, prev?.stars ?? 0) },
     },
   };
+}
+
+export function recordLesson(progress: Progress, lessonId: string, stars: number): Progress {
+  const next = withLesson(progress, lessonId, stars);
   saveProgress(next);
   return next;
+}
+
+export function doneLessons(progress: Progress): number {
+  return Object.values(progress.lessons).filter((l) => l.done).length;
 }
 
 export function totalStars(progress: Progress): number {

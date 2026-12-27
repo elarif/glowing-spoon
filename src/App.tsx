@@ -1,17 +1,25 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { findChapter, findLesson } from './content';
 import { parseHash, type Route } from './router';
-import { loadProgress, recordLesson, totalStars, type Progress } from './state/progress';
+import { totalStars } from './state/progress';
+import { getActiveProfile, loadProfilesState, recordLessonForProfile, saveProfilesState, type ProfilesState } from './state/profiles';
 import { HomeView } from './components/HomeView';
 import { ChapterView } from './components/ChapterView';
 import { LessonView } from './components/LessonView';
+import { ProfilesView } from './components/ProfilesView';
+import { Avatar } from './components/Avatar';
 
 const UPDATE_HINT = 'Double-clique pour mettre à jour l’application';
 const UPDATE_HINT_TOUCH = 'Touche pour mettre à jour l’application';
 
 export function App() {
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
-  const [progress, setProgress] = useState<Progress>(() => loadProgress());
+  const [profilesState, setProfilesState] = useState<ProfilesState>(() => loadProfilesState());
+  const activeProfile = getActiveProfile(profilesState);
+  const applyProfiles = (next: ProfilesState) => {
+    saveProfilesState(next);
+    setProfilesState(next);
+  };
   const [updating, setUpdating] = useState(false);
   const [updateMessage, setUpdateMessage] = useState<string | null>(null);
   const updateTimer = useRef<number | undefined>(undefined);
@@ -84,28 +92,38 @@ export function App() {
     }
   }
 
-  const stars = totalStars(progress);
+  const stars = activeProfile ? totalStars(activeProfile.progress) : 0;
 
   let content;
-  if (route.name === 'chapter') {
+  if (route.name === 'profiles' || !activeProfile) {
+    content = <ProfilesView state={profilesState} onChange={applyProfiles} />;
+  } else if (route.name === 'chapter') {
     const chapter = findChapter(route.chapterId);
-    content = chapter ? <ChapterView chapter={chapter} progress={progress} /> : <HomeView progress={progress} />;
+    content = chapter ? (
+      <ChapterView chapter={chapter} progress={activeProfile.progress} />
+    ) : (
+      <HomeView progress={activeProfile.progress} />
+    );
   } else if (route.name === 'lesson') {
     const found = findLesson(route.lessonId);
     content = found ? (
       <LessonView
-        key={found.lesson.id}
+        key={`${activeProfile.id}-${found.lesson.id}`}
         chapter={found.chapter}
         lesson={found.lesson}
         onComplete={(lessonStars) => {
-          setProgress((p) => recordLesson(p, found.lesson.id, lessonStars));
+          setProfilesState((prev) => {
+            const next = recordLessonForProfile(prev, activeProfile.id, found.lesson.id, lessonStars);
+            saveProfilesState(next);
+            return next;
+          });
         }}
       />
     ) : (
-      <HomeView progress={progress} />
+      <HomeView progress={activeProfile.progress} />
     );
   } else {
-    content = <HomeView progress={progress} />;
+    content = <HomeView progress={activeProfile.progress} />;
   }
 
   const updateHint = touch ? UPDATE_HINT_TOUCH : UPDATE_HINT;
@@ -129,6 +147,12 @@ export function App() {
             <a href="#/">Accueil</a>
           </nav>
           <div class="stars-chip" title="Étoiles gagnées">★ {stars}</div>
+          {activeProfile && (
+            <a class="profile-chip" href="#/profils" title="Changer de profil">
+              <Avatar config={activeProfile.avatar} size={30} />
+              <span class="profile-chip-name">{activeProfile.name}</span>
+            </a>
+          )}
         </div>
       </header>
       <main class="container">{content}</main>

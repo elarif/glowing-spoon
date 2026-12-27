@@ -112,5 +112,6 @@ describe('progression et routage', () => {
     expect(parseHash('#/')).toEqual({ name: 'home' });
     expect(parseHash('#/chapitre/2')).toEqual({ name: 'chapter', chapterId: '2' });
     expect(parseHash('#/lecon/1-3')).toEqual({ name: 'lesson', lessonId: '1-3' });
+    expect(parseHash('#/profils')).toEqual({ name: 'profiles' });
   });
 });

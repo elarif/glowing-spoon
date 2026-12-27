@@ -321,3 +321,108 @@ h3 { font-size: 1.12rem; margin: 0 0 .2rem; }
 }
 .commit-button:disabled { opacity: .55; cursor: default; }
 .version-status { margin-left: .35rem; color: var(--vert-fonce); font-weight: 600; }
+
+/* Profils et avatars */
+.avatar { border-radius: 24%; flex: 0 0 auto; display: block; }
+.profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border: 1px solid var(--bord);
+  background: #fff;
+  border-radius: 999px;
+  padding: .18rem .65rem .18rem .22rem;
+  text-decoration: none;
+  color: var(--texte);
+  font-weight: 700;
+  font-size: .86rem;
+  max-width: 13rem;
+}
+.profile-chip:hover { border-color: var(--vert); }
+.profile-chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.profiles-head { margin-bottom: 1rem; }
+.profile-list { display: flex; flex-direction: column; gap: .8rem; margin-bottom: 1rem; }
+.profile-card { display: flex; gap: 1rem; align-items: center; padding: 1rem; flex-wrap: wrap; }
+.profile-card.active { border-color: var(--vert); box-shadow: 0 0 0 2px var(--vert-clair); }
+.profile-info { flex: 1; min-width: 210px; }
+.profile-name-row { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.profile-name-row h2 { margin: 0; }
+.profile-stats { margin: .15rem 0 .55rem; color: var(--doux); font-size: .9rem; }
+.profile-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+
+.btn-danger { color: var(--rouge); border-color: #e2b5ae; }
+.btn-danger:hover { border-color: var(--rouge); background: var(--rouge-clair); }
+
+.profile-form { padding: 1rem 1.2rem 1.2rem; margin-top: .8rem; }
+.profile-form-grid { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: flex-start; }
+.avatar-preview { display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.profile-fields { flex: 1 1 330px; min-width: 0; }
+.field-label { display: block; font-weight: 700; margin-bottom: .25rem; }
+.profile-fields input[type="text"] {
+  width: 100%;
+  max-width: 340px;
+  font: inherit;
+  padding: .55rem .75rem;
+  border: 2px solid var(--bord);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--texte);
+}
+.profile-fields input[type="text"]:focus { outline: 3px solid #f0c04a; outline-offset: 2px; border-color: var(--vert); }
+fieldset.avatar-group { border: 0; padding: 0; margin: .9rem 0 0; }
+fieldset.avatar-group legend { font-weight: 700; padding: 0; margin-bottom: .35rem; }
+.avatar-choices { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.avatar-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .12rem;
+  background: #fff;
+  border: 2px solid var(--bord);
+  border-radius: 12px;
+  padding: .3rem .4rem .25rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: .74rem;
+  color: var(--doux);
+  font-weight: 700;
+}
+.avatar-choice.selected { border-color: var(--vert); background: var(--vert-clair); color: var(--vert-fonce); }
+.avatar-choice:hover { border-color: var(--vert); }
+.color-choice {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  border: 2px solid var(--bord);
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.color-choice span { position: absolute; width: 1.05rem; height: 1.05rem; border-radius: 50%; top: .28rem; left: .28rem; opacity: .9; }
+.color-choice i { position: absolute; width: .55rem; height: .55rem; border-radius: 50%; bottom: .3rem; right: .3rem; border: 1px solid rgba(0, 0, 0, .2); }
+.color-choice.selected { outline: 3px solid var(--or); outline-offset: 2px; }
+.pattern-choice {
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  padding: .4rem .7rem;
+  border-radius: 10px;
+  border: 2px solid var(--bord);
+  background: #fff;
+  color: var(--texte);
+  cursor: pointer;
+}
+.pattern-choice.selected { border-color: var(--vert); background: var(--vert-clair); color: var(--vert-fonce); }
+.form-error { color: var(--rouge); font-weight: 700; margin: .6rem 0 0; }
+
+@media (max-width: 620px) {
+  .profile-chip { padding-right: .4rem; }
+  .profile-chip-name { display: none; }
+  .profile-card { align-items: flex-start; }
+  .avatar-preview { width: 100%; }
+  .profile-form { padding: .9rem .85rem 1rem; }
+}

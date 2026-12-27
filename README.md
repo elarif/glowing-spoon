@@ -10,6 +10,7 @@ PWA statique pour apprendre les échecs aux enfants : leçons courtes, échiquie
 - Étoiles par leçon (3 si aucune erreur, 2 pour une erreur, 1 sinon) et progression sauvegardée dans le navigateur.
 - PWA installable : manifest, icônes, service worker Workbox qui précache l'application.
 - Identifiant de commit affiché en bas de page : double-clic (ou touche sur mobile) pour forcer la mise à jour et recharger l'application.
+- **Profils locaux** : plusieurs enfants sur le même appareil, chacun avec son avatar et sa progression séparée (étoiles et leçons). Les avatars sont des SVG originaux générés par l'application, inspirés des pièces d'échecs.
 
 ## Démarrer
 
@@ -20,6 +21,15 @@ npm test          # validation du contenu et des règles avec chess.js
 npm run build     # vérifie TypeScript puis produit dist/
 npm run preview   # sert dist/, http://localhost:4173/glowing-spoon/
 ```
+
+## Profils et avatars
+
+- Au premier lancement, l'application demande de créer un profil : prénom ou pseudo, puis avatar.
+- Un profil = un nom, un avatar et sa propre progression. Les profils sont stockés uniquement dans le navigateur (`localStorage`, clé `petit-roi-profiles-v1`) ; aucun compte, aucun serveur.
+- Le bouton en haut à droite (avatar + prénom) ouvre la liste des profils : changer de profil, en créer un autre, modifier le nom ou l'avatar, supprimer un profil.
+- L'ancienne progression unique (`petit-roi-progress-v1`) est migrée automatiquement vers un profil « Joueur 1 » si elle existe.
+- **Avatars** : 6 pièces (pion, cavalier, fou, tour, dame, roi) × 8 palettes de couleurs × 4 fonds (uni, ronds, diagonales, échiquier), soit 192 combinaisons, plus un bouton « Générer un avatar » aléatoire. Les SVG sont dessinés par `src/components/Avatar.tsx` : aucune image externe, aucun droit tiers, tout est libre de droit sous la licence GPL-3.0-or-later du projet.
+- Limite : les profils restent sur cet appareil et ce navigateur ; effacer les données du site les supprime. L'export/import de profil n'est pas encore implémenté.
 
 ## Mise à jour de l'application
 
@@ -49,13 +59,17 @@ src/
     chapter1.ts         chapitre 1
     chapter2.ts         chapitre 2
     index.ts            liste des chapitres et navigation entre leçons
+  avatars.ts            pièces, palettes, fonds et générateur d'avatars
   components/
     Board.tsx           enveloppe Chessground (lecture, déplacement, clic sur case)
+    Avatar.tsx          rendu SVG des avatars
+    ProfilesView.tsx    création, choix, modification et suppression des profils
     HomeView.tsx        accueil, chapitres, progression
     ChapterView.tsx     liste des leçons d'un chapitre
     LessonView.tsx      exercices, correction, étoiles
   lib/chess.ts          aides chess.js : coups légaux, application d'un coup UCI, échec/mat/pat
-  state/progress.ts     sauvegarde locale des étoiles
+  state/progress.ts     étoiles par leçon (fonctions de base)
+  state/profiles.ts     profils locaux et progression par profil
 tests/content.test.ts   vérifie les FEN, les réponses et les règles
 public/                 icônes et favicon
 ```
