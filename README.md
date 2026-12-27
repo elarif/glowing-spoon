@@ -9,6 +9,7 @@ PWA statique pour apprendre les échecs aux enfants : leçons courtes, échiquie
 - Trois types d'exercices : QCM, déplacement d'une pièce sur l'échiquier, clic sur une case.
 - Étoiles par leçon (3 si aucune erreur, 2 pour une erreur, 1 sinon) et progression sauvegardée dans le navigateur.
 - PWA installable : manifest, icônes, service worker Workbox qui précache l'application.
+- Identifiant de commit affiché en bas de page : double-clic (ou touche sur mobile) pour forcer la mise à jour et recharger l'application.
 
 ## Démarrer
 
@@ -19,6 +20,13 @@ npm test          # validation du contenu et des règles avec chess.js
 npm run build     # vérifie TypeScript puis produit dist/
 npm run preview   # sert dist/, http://localhost:4173/glowing-spoon/
 ```
+
+## Mise à jour de l'application
+
+L'identifiant `commit <sha>` en bas de page est injecté au moment du build par `vite.config.ts` : `GITHUB_SHA` sur GitHub Actions, sinon le hash court du dépôt local. Le service worker est enregistré manuellement avec `updateViaCache: 'none'` et un nouveau build change son precache.
+
+- **Double-cliquer sur `commit …`** (ou un simple toucher sur écran tactile) force `registration.update()`, attend le nouveau service worker puis recharge la page. Sans nouvelle version, la page est simplement rechargée. Un message « Mise à jour en cours… » s'affiche, ou « Mise à jour impossible. Vérifie ta connexion. » en cas d'échec.
+- Comme GitHub Pages met parfois quelques minutes à publier, le double-clic sert à récupérer immédiatement la dernière version une fois le déploiement terminé.
 
 ## Déploiement sur GitHub Pages
 

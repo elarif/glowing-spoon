@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { findChapter, findLesson } from './content';
 import { parseHash, type Route } from './router';
 import { loadProgress, recordLesson, totalStars, type Progress } from './state/progress';
@@ -6,9 +6,16 @@ import { HomeView } from './components/HomeView';
 import { ChapterView } from './components/ChapterView';
 import { LessonView } from './components/LessonView';
 
+const UPDATE_HINT = 'Double-clique pour mettre à jour l’application';
+const UPDATE_HINT_TOUCH = 'Touche pour mettre à jour l’application';
+
 export function App() {
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
   const [progress, setProgress] = useState<Progress>(() => loadProgress());
+  const [updating, setUpdating] = useState(false);
+  const [updateMessage, setUpdateMessage] = useState<string | null>(null);
+  const updateTimer = useRef<number | undefined>(undefined);
+  const touch = window.matchMedia?.('(pointer: coarse)')?.matches ?? false;
 
   useEffect(() => {
     const onHash = () => {
@@ -18,6 +25,64 @@ export function App() {
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
+
+  useEffect(() => {
+    if (!import.meta.env.PROD || !('serviceWorker' in navigator) || location.protocol === 'file:') return;
+    const register = () => {
+      navigator.serviceWorker
+        .register(`${import.meta.env.BASE_URL}sw.js`, {
+          scope: import.meta.env.BASE_URL,
+          updateViaCache: 'none',
+        })
+        .catch((error) => console.warn('Service worker non enregistré :', error));
+    };
+    if (document.readyState === 'complete') register();
+    else {
+      window.addEventListener('load', register, { once: true });
+      return () => window.removeEventListener('load', register);
+    }
+  }, []);
+
+  useEffect(() => () => window.clearTimeout(updateTimer.current), []);
+
+  async function updateApp() {
+    if (updating) return;
+    setUpdating(true);
+    setUpdateMessage('Mise à jour en cours…');
+    window.clearTimeout(updateTimer.current);
+
+    let reloaded = false;
+    const reload = () => {
+      if (reloaded) return;
+      reloaded = true;
+      window.location.reload();
+    };
+    const onControllerChange = () => reload();
+
+    try {
+      if ('serviceWorker' in navigator) {
+        const registration = await navigator.serviceWorker.getRegistration();
+        if (registration) {
+          navigator.serviceWorker.addEventListener('controllerchange', onControllerChange, { once: true });
+          await registration.update();
+          const pending = registration.installing || registration.waiting;
+          if (!pending) {
+            reload();
+            return;
+          }
+          updateTimer.current = window.setTimeout(reload, 10000);
+          return;
+        }
+      }
+      reload();
+    } catch {
+      navigator.serviceWorker?.removeEventListener('controllerchange', onControllerChange);
+      window.clearTimeout(updateTimer.current);
+      setUpdating(false);
+      setUpdateMessage('Mise à jour impossible. Vérifie ta connexion.');
+      updateTimer.current = window.setTimeout(() => setUpdateMessage(null), 5000);
+    }
+  }
 
   const stars = totalStars(progress);
 
@@ -43,6 +108,8 @@ export function App() {
     content = <HomeView progress={progress} />;
   }
 
+  const updateHint = touch ? UPDATE_HINT_TOUCH : UPDATE_HINT;
+
   return (
     <>
       <header class="site-header">
@@ -66,7 +133,28 @@ export function App() {
       </header>
       <main class="container">{content}</main>
       <footer class="site-footer">
-        <p>Petit Roi · apprendre les échecs dès 8 ans · fonctionne hors ligne · <a href="https://github.com/elarif/glowing-spoon">code source</a> (GPL-3.0-or-later)</p>
+        <p>
+          Petit Roi · apprendre les échecs dès 8 ans · fonctionne hors ligne ·{' '}
+          <a href="https://github.com/elarif/glowing-spoon">code source</a> (GPL-3.0-or-later) ·{' '}
+          <button
+            type="button"
+            class="commit-button"
+            title={updateHint}
+            aria-label={`commit ${__COMMIT__} — ${updateHint}`}
+            disabled={updating}
+            onClick={(event) => {
+              if (event.detail === 0 || touch) updateApp();
+            }}
+            onDblClick={updateApp}
+          >
+            commit {__COMMIT__}
+          </button>
+          {updateMessage && (
+            <span class="version-status" role="status">
+              {updateMessage}
+            </span>
+          )}
+        </p>
         <p>Échiquiers : Chessground (Lichess, GPL-3.0-or-later), pièces cburnett.</p>
       </footer>
     </>

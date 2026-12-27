@@ -308,3 +308,16 @@ h3 { font-size: 1.12rem; margin: 0 0 .2rem; }
   background-color: rgba(240, 192, 74, .38);
   box-shadow: inset 0 0 0 4px #e0a526;
 }
+
+.commit-button {
+  font: inherit;
+  color: var(--vert-fonce);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.commit-button:disabled { opacity: .55; cursor: default; }
+.version-status { margin-left: .35rem; color: var(--vert-fonce); font-weight: 600; }
