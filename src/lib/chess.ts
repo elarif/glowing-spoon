@@ -1,6 +1,10 @@
 import { Chess, type Move } from 'chess.js';
 import type { Color } from '../content/types';
 
+export function turnColorFromFen(fen: string): Color {
+  return fen.trim().split(/\s+/)[1] === 'b' ? 'black' : 'white';
+}
+
 export function legalDests(fen: string, onlyFrom?: string): { color: Color; dests: Map<string, string[]> } {
   const game = new Chess(fen);
   const color: Color = game.turn() === 'w' ? 'white' : 'black';

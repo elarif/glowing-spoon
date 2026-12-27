@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
 import { allExercises, chapters, findLesson, nextLessonAfter } from '../src/content';
-import { applyUci, legalDests, positionInfo, sanToUci } from '../src/lib/chess';
+import { applyUci, legalDests, positionInfo, sanToUci, turnColorFromFen } from '../src/lib/chess';
 import { parseHash } from '../src/router';
 import { loadProgress, recordLesson, totalStars } from '../src/state/progress';
 
@@ -89,6 +89,11 @@ describe('outils chess.js', () => {
     expect(color).toBe('white');
     expect(dests.get('g1')?.sort()).toEqual(['e2', 'f3', 'h3']);
     expect(dests.size).toBe(1);
+  });
+
+  it('déduit le camp au trait depuis la FEN', () => {
+    expect(turnColorFromFen('4k3/8/8/8/8/8/8/4K1N1 w - - 0 1')).toBe('white');
+    expect(turnColorFromFen('rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2')).toBe('black');
   });
 
   it('applique un coup UCI', () => {

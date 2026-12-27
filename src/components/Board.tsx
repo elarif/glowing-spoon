@@ -4,6 +4,7 @@ import type { Api } from 'chessground/api';
 import type { Config } from 'chessground/config';
 import type { Key } from 'chessground/types';
 import type { Color } from '../content/types';
+import { turnColorFromFen } from '../lib/chess';
 
 export interface BoardProps {
   fen: string;
@@ -47,14 +48,18 @@ export function Board({
     if (!el) return;
     const customHighlight = new Map<Key, string>();
     for (const sq of highlight ?? []) customHighlight.set(sq as Key, 'hint-square');
+    const turnColor = mode === 'move' ? movableColor : turnColorFromFen(fen);
     const config: Config = {
       fen,
       orientation,
+      turnColor,
       coordinates: coords,
       coordinatesOnSquares: coords,
       viewOnly: mode !== 'move',
       animation: { enabled: mode === 'move', duration: 180 },
       highlight: { lastMove: true, check: true, custom: customHighlight },
+      premovable: { enabled: false },
+      predroppable: { enabled: false },
       drawable: { enabled: false },
     };
     if (mode === 'move') {
