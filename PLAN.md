@@ -99,3 +99,29 @@ Tous les exercices sont des coups à jouer sur l'échiquier, avec une solution u
 - classement échec/mat/pat des positions du chapitre 2 ;
 - solutions de mat en 1 du chapitre 6 : coup légal qui donne un échec et mat, solution unique ;
 - profils, avatars, route et progression.
+
+## Comparaison avec Lichess et compléments à prévoir
+
+Analyse faite le 27 décembre 2026 à partir de `lichess.org/learn`, `lichess.org/practice`, `lichess.org/training/themes` et du code source `lichess-org/lila` (`ui/learn/src/stage/list.ts`, `modules/practice/src/main/PracticeSections.scala`).
+
+Lichess Learn comporte 18 étapes en 4 catégories : pièces (tour, fou, dame, roi, cavalier, pion), fondamentaux (capture, protection, combat, échec, sortie d'échec, mat), intermédiaire (installation, roque, en passant, pat), avancé (valeur, échecs). Lichess Practice comporte 5 sections et 32 études (233 chapitres) : mats (Piece Checkmates I/II, Checkmate Patterns I à IV, Knight & Bishop Mate), tactiques fondamentales, tactiques avancées, finales de pions, finales de tours. Les thèmes de puzzles incluent une trentaine de motifs tactiques et 19 mats nommés.
+
+### Déjà couvert
+- Déplacement des pièces, valeur, captures, roque, en passant, promotion, échec, mat, pat, nulles.
+- Tactiques fondamentales : clouage, enfilade, fourchette, attaque à la découverte, échec double.
+- Mats de base : dame, tour, deux tours, deux fous, fou + cavalier, couloir, étouffé, Boden, Anastasie, arabe, épaulette, échec double.
+- Mat en 1, défis aléatoires, profils et progression.
+
+### Manques identifiés, par priorité
+1. **Priorité haute — fondamentaux et tactiques de base**
+   - Ajouter tôt « Installer l'échiquier » et « Capturer, protéger, combattre » (Lichess Learn : setup, capture, protection, combat). Aujourd'hui la protection des pièces arrive en 3-6, après les fourchettes.
+   - Compléter le chapitre 3 avec : pièce surchargée (overloaded), coup intermédiaire (zwischenzug), attaque rayons X (X-ray), pièce piégée, coup calme.
+   - Compléter le chapitre 4 avec les mats nommés de Lichess manquants : Balestra, Blind Swine, Corner, Double bishop, Dovetail, Hook, Kill box, Pillsbury, Morphy, Opera, Swallow's tail, Triangle, Vuković ; ajouter la méthode Roi + Fou + Cavalier (Knight & Bishop Mate) et des mats de pièces plus difficiles (Piece Checkmates II).
+2. **Priorité moyenne — chapitres entiers manquants**
+   - **Tactiques avancées** (nouveau chapitre ou niveau 3 du chapitre 3) : zugzwang, interférence, sacrifice grec, déviation, attraction, sous-promotion, desperado, contre-échec, destruction du défenseur, dégagement (clearance).
+   - **Finales de tours** (nouveau chapitre ou section du chapitre 8) : tour derrière le pion passé, couper le roi, pion tour en 7e rangée, Lucena, Philidor, finales pratiques.
+   - **Finales de pions** : compléter le chapitre 8 avec les cases clés, l'opposition (à renforcer) et le pion tour en 7e contre dame.
+   - **Entraînement** : exercices multi-coups contre un ordinateur simple (comme Practice), répétition espacée des erreurs, difficulté adaptative, série/journal, coordinate trainer, import de la banque Lichess CC0 pour les thèmes non couverts.
+3. **Priorité basse — élargissement**
+   - Ouvertures nommées (Italienne, Espagnole, Sicilienne, Française, Caro-Kann, Dame refusée, etc.) : Lichess les traite par thèmes ; pour 8 ans, garder d'abord les principes, puis proposer un module optionnel.
+   - Thèmes de puzzles à intégrer progressivement : attaque sur f2/f7, roi exposé, attaque à l'aile roi/dame, sacrifice, pion avancé, coup collinéaire.
