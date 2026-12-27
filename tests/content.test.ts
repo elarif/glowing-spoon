@@ -79,7 +79,9 @@ describe('contenu des chapitres', () => {
   it('enchaîne les leçons correctement', () => {
     expect(nextLessonAfter('1-1')?.lesson.id).toBe('1-2');
     expect(nextLessonAfter('2-5')?.lesson.id).toBe('3-1');
-    expect(nextLessonAfter('9-5')).toBeUndefined();
+    expect(nextLessonAfter('9-5')?.lesson.id).toBe('10-1');
+    expect(nextLessonAfter('10-6')?.lesson.id).toBe('11-1');
+    expect(nextLessonAfter('11-5')).toBeUndefined();
   });
 });
 

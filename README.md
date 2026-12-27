@@ -2,9 +2,9 @@
 
 PWA statique pour apprendre les échecs aux enfants : leçons courtes, échiquiers interactifs, exercices corrigés et progression locale. Fonctionne hors ligne et se déploie sur GitHub Pages.
 
-## État actuel : 9 chapitres
+## État actuel : 11 chapitres
 
-Le découpage complet et les objectifs pédagogiques sont dans **[PLAN.md](PLAN.md)**, avec les compléments issus de Lichess (chapitres 10 et 11 à venir, ajouts aux chapitres 1, 3 et 4 intégrés). État actuel : **9 chapitres, 59 leçons, 248 exercices**, tous illustrés par un échiquier et validés par `chess.js`.
+Le découpage complet et les objectifs pédagogiques sont dans **[PLAN.md](PLAN.md)**, avec les compléments issus de Lichess (chapitres 10 et 11 et ajouts aux chapitres 1, 3 et 4 intégrés). État actuel : **11 chapitres, 70 leçons, 293 exercices**, tous illustrés par un échiquier et validés par `chess.js`.
 
 - **Chapitre 1 — Le plateau et les pièces** (10 leçons, 34 exercices)
 - **Chapitre 2 — Les règles spéciales** (5 leçons, 18 exercices)
@@ -15,6 +15,8 @@ Le découpage complet et les objectifs pédagogiques sont dans **[PLAN.md](PLAN.
 - **Chapitre 7 — Stratégie et plan de jeu** (6 leçons, 22 exercices)
 - **Chapitre 8 — Fins de partie** (5 leçons, 20 exercices)
 - **Chapitre 9 — Jouer, analyser et progresser** (5 leçons, 20 exercices)
+- **Chapitre 10 — Tactiques avancées** (6 leçons, 24 exercices)
+- **Chapitre 11 — Finales de pions et de tours** (5 leçons, 21 exercices)
 
 Autres fonctionnalités :
 
@@ -68,7 +70,7 @@ src/
   styles.css            styles de l'application
   content/
     types.ts            schéma Leçon / Chapitre / Exercice
-    chapter1.ts … chapter9.ts   les 9 chapitres
+    chapter1.ts … chapter11.ts  les 11 chapitres
     mateTemplates.ts    les 33 positions vérifiées pour le générateur
     mateInOneBank.ts    banque de puzzles de mat en 1 (symétries)
     index.ts            liste des chapitres et navigation entre leçons
@@ -86,7 +88,7 @@ src/
   state/progress.ts     étoiles par leçon (fonctions de base)
   state/profiles.ts     profils locaux et progression par profil
 tests/content.test.ts   vérifie les FEN, les réponses et les règles
-tests/plan-coverage.test.ts   vérifie la couverture des 9 chapitres et les solutions
+tests/plan-coverage.test.ts   vérifie la couverture des 11 chapitres et les solutions
 tests/profiles.test.ts  profils, progression et avatars
 tests/generator.test.ts générateur et symétries
 public/                 icônes et favicon
@@ -94,7 +96,7 @@ public/                 icônes et favicon
 
 ## Ajouter une leçon ou un exercice
 
-Tout le contenu est dans `src/content/chapter1.ts` à `src/content/chapter9.ts`. Un exercice est l'un des trois types :
+Tout le contenu est dans `src/content/chapter1.ts` à `src/content/chapter11.ts`. Un exercice est l'un des trois types :
 
 - `qcm` : `options` et `answer` (index de la bonne réponse), avec un `fen` facultatif pour afficher un échiquier.
 - `move` : `fen`, `answers` (coups UCI acceptés, par exemple `e2e4`, `e1g1`, `b7b8q`), `from` facultatif pour n'autoriser qu'une pièce, `promotion` facultatif.

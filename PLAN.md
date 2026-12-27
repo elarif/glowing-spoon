@@ -10,9 +10,9 @@ Chaque leçon dure 3 à 5 minutes : courte introduction, 3 à 4 exercices intera
 
 ## État actuel
 
-**Fait : 9 chapitres, 59 leçons, 248 exercices**, tous avec un échiquier et validés par `chess.js`.
+**Fait : 11 chapitres, 70 leçons, 293 exercices**, tous avec un échiquier et validés par `chess.js`.
 
-**À venir** : les chapitres 10 et 11, le module optionnel d'ouvertures et les outils d'entraînement. Les compléments des chapitres 1, 3 et 4 issus de la comparaison Lichess sont intégrés.
+**À venir** : le module optionnel d'ouvertures et les outils d'entraînement. Les compléments des chapitres 1, 3 et 4 et les chapitres 10 et 11 issus de la comparaison Lichess sont intégrés.
 
 ## Progression cible en 11 chapitres
 
@@ -99,22 +99,22 @@ Les leçons 6 à 8 complètent le plan d'après Lichess Practice Checkmates et l
 4. Pendule, tournoi et fair-play — 4 exercices
 5. Repérer ses erreurs et se fixer un objectif — 4 exercices
 
-### Chapitre 10 — Tactiques avancées (6 leçons, à créer) — à faire
+### Chapitre 10 — Tactiques avancées (6 leçons, 24 exercices) — fait
 D'après Lichess Practice « Advanced tactics » et les thèmes de puzzles. Niveau 3, à proposer aux enfants à l'aise avec les bases.
-1. Zugzwang
-2. Interférence et dégagement (clearance)
-3. Sacrifice grec
-4. Déviation et attraction
-5. Sous-promotion et desperado
-6. Contre-échec et destruction du défenseur (undermining)
+1. Zugzwang — 4 exercices
+2. Interférence et dégagement (clearance) — 4 exercices
+3. Sacrifice grec — 4 exercices
+4. Déviation et attraction — 4 exercices
+5. Sous-promotion et desperado — 4 exercices
+6. Contre-échec et destruction du défenseur (undermining) — 4 exercices
 
-### Chapitre 11 — Finales de pions et de tours (5 leçons, à créer) — à faire
+### Chapitre 11 — Finales de pions et de tours (5 leçons, 21 exercices) — fait
 D'après Lichess Practice « Pawn endgames » et « Rook endgames ».
-1. Cases clés
-2. Opposition et pion tour en 7e contre dame
-3. Tour derrière le pion passé, couper le roi
-4. Lucena
-5. Philidor, pion tour en 7e et tour passive contre tour, finales pratiques
+1. Cases clés — 4 exercices
+2. Opposition et pion tour en 7e contre dame — 4 exercices
+3. Tour derrière le pion passé, couper le roi — 4 exercices
+4. Lucena — 4 exercices
+5. Philidor, pion tour en 7e et tour passive contre tour, finales pratiques — 5 exercices
 
 ### Module optionnel — Mes premières ouvertures (priorité basse, à évaluer)
 Pour les enfants qui jouent déjà des parties : Italienne, Espagnole, Sicilienne, Française, Caro-Kann, Dame refusée, avec principes et pièges à éviter. À garder après les principes d'ouverture du chapitre 7.
@@ -149,15 +149,15 @@ Analyse faite le 27 décembre 2026 à partir de `lichess.org/learn`, `lichess.or
 
 ### Manques identifiés et intégrés au plan ci-dessus
 - **Priorité haute** : faite — leçons `1-9`, `1-10`, `3-7` à `3-11`, `4-6` à `4-8` intégrées dans les chapitres existants.
-- **Priorité moyenne** : chapitres 10 et 11.
+- **Priorité moyenne** : faite — chapitres 10 et 11 intégrés.
 - **Priorité basse** : module d'ouvertures nommées ; thèmes de puzzles à intégrer progressivement (attaque sur f2/f7, roi exposé, attaque à l'aile roi/dame, sacrifice, pion avancé, coup collinéaire).
 - **Outils** : section « À venir côté entraînement » ci-dessus.
 
 ## Feuille de route
 
 1. **Lot A — compléments priorité haute** : fait (leçons 1-9, 1-10, 3-7 à 3-11, 4-6 à 4-8 avec exercices vérifiés).
-2. **Lot B — tactiques avancées** : créer le chapitre 10.
-3. **Lot C — finales de pions et de tours** : créer le chapitre 11, avec exercices multi-coups contre ordinateur.
+2. **Lot B — tactiques avancées** : fait (chapitre 10, 6 leçons, 24 exercices).
+3. **Lot C — finales de pions et de tours** : chapitre 11 fait (5 leçons, 21 exercices à un coup et QCM) ; les exercices multi-coups contre ordinateur restent à faire.
 4. **Lot D — entraînement** : répétition espacée, difficulté adaptative, défi du jour, coordinate trainer, import Lichess CC0.
 5. **Lot E — optionnel** : module d'ouvertures nommées.
 
@@ -168,6 +168,6 @@ Analyse faite le 27 décembre 2026 à partir de `lichess.org/learn`, `lichess.or
 - réponses QCM dans la liste, coups UCI légaux, cases valides ;
 - classement échec/mat/pat du chapitre 2 et des 33 positions du chapitre 4 ;
 - solutions de mat en 1 du chapitre 6 : coup légal qui donne échec et mat, solution unique ;
-- couverture du plan pour les 9 chapitres actuels (59 leçons, 248 exercices), dont les 13 mats nommés et les 5 mats de pièces difficiles à solution unique (`tests/plan-coverage.test.ts`), à étendre à chaque nouveau lot ;
+- couverture du plan pour les 11 chapitres actuels (70 leçons, 293 exercices), dont les 13 mats nommés, les 5 mats de pièces difficiles à solution unique et les leçons des chapitres 10 et 11 (`tests/plan-coverage.test.ts`), à étendre à chaque nouveau lot ;
 - profils, avatars, route et progression ;
 - générateur et symétries.

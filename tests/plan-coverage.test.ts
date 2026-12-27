@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
-import { chapters } from '../src/content';
+import { chapters, findLesson } from '../src/content';
 import { MATE_TEMPLATES } from '../src/content/mateTemplates';
 
 const EXPECTED = [
@@ -13,6 +13,8 @@ const EXPECTED = [
   { id: 'ch7', number: 7, title: 'Stratégie et plan de jeu', lessons: 6, exercises: 22 },
   { id: 'ch8', number: 8, title: 'Fins de partie', lessons: 5, exercises: 20 },
   { id: 'ch9', number: 9, title: 'Jouer, analyser et progresser', lessons: 5, exercises: 20 },
+  { id: 'ch10', number: 10, title: 'Tactiques avancées', lessons: 6, exercises: 24 },
+  { id: 'ch11', number: 11, title: 'Finales de pions et de tours', lessons: 5, exercises: 21 },
 ];
 
 function mateMoves(fen: string): string[] {
@@ -26,8 +28,8 @@ function mateMoves(fen: string): string[] {
   return mates;
 }
 
-describe('couverture du plan en 9 chapitres', () => {
-  it('contient les 9 chapitres avec les bons nombres de leçons et d’exercices', () => {
+describe('couverture du plan en 11 chapitres', () => {
+  it('contient les 11 chapitres avec les bons nombres de leçons et d’exercices', () => {
     expect(chapters.map((c) => c.id)).toEqual(EXPECTED.map((e) => e.id));
     for (const exp of EXPECTED) {
       const chapter = chapters.find((c) => c.id === exp.id)!;
@@ -45,8 +47,33 @@ describe('couverture du plan en 9 chapitres', () => {
         }
       }
     }
-    expect(chapters.reduce((n, c) => n + c.lessons.length, 0)).toBe(59);
-    expect(chapters.reduce((n, c) => n + c.lessons.reduce((m, l) => m + l.exercises.length, 0), 0)).toBe(248);
+    expect(chapters.reduce((n, c) => n + c.lessons.length, 0)).toBe(70);
+    expect(chapters.reduce((n, c) => n + c.lessons.reduce((m, l) => m + l.exercises.length, 0), 0)).toBe(293);
+  });
+
+  it('chapitres 10 et 11 : toutes les leçons du plan sont présentes', () => {
+    const ch10 = chapters.find((c) => c.id === 'ch10')!;
+    expect(ch10.lessons.map((l) => l.id)).toEqual(['10-1', '10-2', '10-3', '10-4', '10-5', '10-6']);
+    expect(ch10.lessons.map((l) => l.title)).toEqual([
+      'Zugzwang',
+      'Interférence et dégagement (clearance)',
+      'Sacrifice grec',
+      'Déviation et attraction',
+      'Sous-promotion et desperado',
+      'Contre-échec et destruction du défenseur (undermining)',
+    ]);
+    const ch11 = chapters.find((c) => c.id === 'ch11')!;
+    expect(ch11.lessons.map((l) => l.id)).toEqual(['11-1', '11-2', '11-3', '11-4', '11-5']);
+    expect(ch11.lessons.map((l) => l.title)).toEqual([
+      'Cases clés',
+      'Opposition et pion tour en 7e contre dame',
+      'Tour derrière le pion passé, couper le roi',
+      'Lucena',
+      'Philidor, pion tour en 7e et tour passive contre tour, finales pratiques',
+    ]);
+    const underpromotion = findLesson('10-5')!.lesson.exercises.find((e) => e.id === '10-5-e2');
+    expect(underpromotion?.kind).toBe('move');
+    if (underpromotion?.kind === 'move') expect(underpromotion.promotion).toBe('n');
   });
 
   it('chapitre 4 : les 33 positions classiques sont classées mat / échec / pat', () => {
