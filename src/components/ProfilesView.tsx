@@ -63,12 +63,19 @@ export function ProfilesView({ state, onChange }: ProfilesViewProps) {
   const [error, setError] = useState<string | null>(null);
   const showForm = formOpen || !hasProfiles;
 
+  function scrollToForm() {
+    window.setTimeout(() => {
+      document.querySelector('.profile-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 30);
+  }
+
   function startCreate() {
     setEditingId(null);
     setName('');
     setAvatar(randomAvatar());
     setError(null);
     setFormOpen(true);
+    scrollToForm();
   }
 
   function startEdit(p: Profile) {
@@ -77,7 +84,7 @@ export function ProfilesView({ state, onChange }: ProfilesViewProps) {
     setAvatar(p.avatar);
     setError(null);
     setFormOpen(true);
-    window.scrollTo(0, 0);
+    scrollToForm();
   }
 
   function cancelForm() {

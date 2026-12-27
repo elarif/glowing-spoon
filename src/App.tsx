@@ -146,11 +146,15 @@ export function App() {
             </svg>
             <span>Petit Roi</span>
           </a>
-          <nav aria-label="Navigation principale">
-            <a href="#/">Accueil</a>
-            {activeProfile && <a href="#/defis">Défis</a>}
-          </nav>
-          <div class="stars-chip" title="Étoiles gagnées">★ {stars}</div>
+          {activeProfile && (
+            <>
+              <nav aria-label="Navigation principale">
+                <a href="#/">Accueil</a>
+                <a href="#/defis">Défis</a>
+              </nav>
+              <div class="stars-chip" title="Étoiles gagnées">★ {stars}</div>
+            </>
+          )}
           {activeProfile && (
             <a class="profile-chip" href="#/profils" title="Changer de profil">
               <Avatar config={activeProfile.avatar} size={30} />

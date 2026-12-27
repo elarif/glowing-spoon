@@ -22,6 +22,7 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
   const [solved, setSolved] = useState(false);
   const [mistakes, setMistakes] = useState(0);
   const [feedback, setFeedback] = useState<Feedback>(null);
+  const [hintVisible, setHintVisible] = useState(false);
   const [wrongOptions, setWrongOptions] = useState<number[]>([]);
   const [selectedSquare, setSelectedSquare] = useState<string | null>(null);
   const [resetKey, setResetKey] = useState(0);
@@ -43,19 +44,26 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
     setBoardFen(ex.fen);
     setSolved(false);
     setFeedback(null);
+    setHintVisible(false);
     setWrongOptions([]);
     setSelectedSquare(null);
     setResetKey((k) => k + 1);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [step, lesson.id]);
+
+  useEffect(() => {
+    if (finished) window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [finished]);
 
   const moveInfo = useMemo(() => {
     if (!exercise || exercise.kind !== 'move') return null;
     return legalDests(exercise.fen, exercise.from);
   }, [exercise]);
 
-  function wrong(text?: string) {
+  function wrong(text = 'Ce n’est pas la bonne réponse. Réessaie !') {
     setMistakes((m) => m + 1);
-    setFeedback({ kind: 'bad', text: text ?? 'Ce n’est pas la bonne réponse. Réessaie !' });
+    setHintVisible(true);
+    setFeedback({ kind: 'bad', text });
   }
 
   function good(text = 'Bravo, c’est juste !') {
@@ -69,7 +77,7 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
       good('Bravo, c’est la bonne réponse !');
     } else {
       setWrongOptions((w) => (w.includes(i) ? w : [...w, i]));
-      wrong(exercise.hint);
+      wrong();
     }
   }
 
@@ -81,7 +89,7 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
       (a) => a === base || (a.startsWith(base) && a.length === 5 && a[4] === promotion),
     );
     if (!answer) {
-      wrong(exercise.hint ?? 'Ce n’est pas le coup demandé. Réessaie !');
+      wrong('Ce n’est pas le coup demandé. Réessaie !');
       setBoardFen(exercise.fen);
       setResetKey((k) => k + 1);
       return;
@@ -91,7 +99,7 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
       setBoardFen(result.fen);
       good(`Bravo ! ${result.san}`);
     } catch {
-      wrong(exercise.hint ?? 'Ce coup n’est pas possible ici. Réessaie !');
+      wrong('Ce coup n’est pas possible ici. Réessaie !');
       setBoardFen(exercise.fen);
       setResetKey((k) => k + 1);
     }
@@ -103,7 +111,7 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
     if (exercise.answers.includes(sq)) {
       good('Bravo, c’est la bonne case !');
     } else {
-      wrong(exercise.hint);
+      wrong('Ce n’est pas la bonne case. Réessaie !');
     }
   }
 
@@ -245,7 +253,7 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
               </div>
             )}
 
-            {!solved && exercise.hint && wrongOptions.length > 0 && (
+            {!solved && hintVisible && exercise.hint && (
               <p class="hint">Indice : {exercise.hint}</p>
             )}
 

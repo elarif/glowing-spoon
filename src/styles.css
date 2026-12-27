@@ -457,3 +457,36 @@ fieldset.avatar-group legend { font-weight: 700; padding: 0; margin-bottom: .35r
 .barre button[aria-pressed="true"] { background: var(--vert); border-color: var(--vert); color: #fff; }
 
 .btn:disabled { opacity: .55; cursor: default; }
+
+/* Passe UI/UX : en-tête compact, chapitre, focus, tactile */
+.chapter-head-text { flex: 1; min-width: 0; }
+.chapter-head .progress { max-width: 420px; margin: .45rem 0 .2rem; }
+.chapter-start { margin: 0 0 1rem; }
+.defis-view .barre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 540px; }
+.defis-view .barre button { padding: .55rem .5rem; }
+
+button:focus-visible, input:focus-visible, .avatar-choice:focus-visible, .color-choice:focus-visible,
+.pattern-choice:focus-visible, .profile-chip:focus-visible, .barre button:focus-visible {
+  outline: 3px solid #f0c04a;
+  outline-offset: 2px;
+}
+
+.avatar-choice { min-height: 4.1rem; }
+.color-choice { width: 2.6rem; height: 2.6rem; }
+.pattern-choice, .barre button { min-height: 2.5rem; }
+
+@media (max-width: 620px) {
+  .site-header-inner { gap: .45rem; padding: .45rem .75rem; }
+  .brand { font-size: 1.02rem; gap: .35rem; white-space: nowrap; flex: 0 0 auto; }
+  .brand svg { width: 28px; height: 28px; }
+  .site-header nav { gap: .55rem; font-size: .84rem; justify-content: flex-end; }
+  .stars-chip { padding: .15rem .48rem; font-size: .84rem; }
+  .profile-chip { padding-right: .22rem; }
+  .chapter-start .btn { width: 100%; }
+  .lesson-row h2 { font-size: 1.04rem; }
+  .defis-view .barre button { font-size: .88rem; padding: .5rem .35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+}
