@@ -10,13 +10,13 @@ Chaque leçon dure 3 à 5 minutes : courte introduction, 3 à 4 exercices intera
 
 ## État actuel
 
-**Fait : 9 chapitres, 49 leçons, 197 exercices**, tous avec un échiquier et validés par `chess.js`.
+**Fait : 9 chapitres, 59 leçons, 248 exercices**, tous avec un échiquier et validés par `chess.js`.
 
-**À compléter / à venir** : les ajouts issus de la comparaison Lichess ci-dessous (chapitres 10 et 11, leçons supplémentaires dans les chapitres 1, 3 et 4, outils d'entraînement). Les chapitres et leçons marqués « à ajouter » ne sont pas encore dans l'application.
+**À venir** : les chapitres 10 et 11, le module optionnel d'ouvertures et les outils d'entraînement. Les compléments des chapitres 1, 3 et 4 issus de la comparaison Lichess sont intégrés.
 
 ## Progression cible en 11 chapitres
 
-### Chapitre 1 — Le plateau et les pièces (8 leçons, 26 exercices) — fait
+### Chapitre 1 — Le plateau et les pièces (10 leçons, 34 exercices) — fait
 1. L'échiquier
 2. Le pion
 3. Le cavalier
@@ -25,10 +25,10 @@ Chaque leçon dure 3 à 5 minutes : courte introduction, 3 à 4 exercices intera
 6. La dame
 7. Le roi
 8. La valeur des pièces et les captures
+9. Installer l'échiquier : placer les pièces, rois et dames sur leur colonne, position de départ
+10. Capturer, protéger, combattre : repérer une pièce en prise, protéger ses pièces, échanger sans perdre de matériel
 
-**À ajouter (priorité haute, d'après Lichess Learn : setup, capture, protection, combat) :**
-- `1-9` Installer l'échiquier : placer les pièces, rois et dames sur leur colonne, position de départ.
-- `1-10` Capturer, protéger, combattre : repérer une pièce en prise, protéger ses pièces, échanger sans perdre de matériel. Cette leçon doit arriver tôt, avant les fourchettes.
+Les leçons 9 et 10 complètent le plan d'après Lichess Learn (installation, capture, protection, combat) et arrivent tôt, avant les fourchettes.
 
 ### Chapitre 2 — Les règles spéciales (5 leçons, 18 exercices) — fait
 1. Le roque
@@ -37,32 +37,32 @@ Chaque leçon dure 3 à 5 minutes : courte introduction, 3 à 4 exercices intera
 4. Échec, mat et pat
 5. Les parties nulles et la notation
 
-### Chapitre 3 — Échec, défense et tactiques de base (6 leçons, 22 exercices) — fait
+### Chapitre 3 — Échec, défense et tactiques de base (11 leçons, 42 exercices) — fait
 1. Donner échec et reconnaître un échec
 2. Les trois défenses : fuir, capturer, bloquer
 3. Le clouage et l'enfilade
 4. La fourchette et l'attaque double
 5. Attaque à la découverte et échec double
 6. Pièce en prise, pièce protégée, échange favorable
+7. Pièce surchargée (overloaded piece)
+8. Coup intermédiaire (zwischenzug)
+9. Attaque rayons X (X-ray)
+10. Pièce piégée
+11. Coup calme (quiet move)
 
-**À ajouter (priorité haute, d'après Lichess Practice : tactiques fondamentales et thèmes de puzzles) :**
-- `3-7` Pièce surchargée (overloaded piece).
-- `3-8` Coup intermédiaire (zwischenzug).
-- `3-9` Attaque rayons X (X-ray).
-- `3-10` Pièce piégée.
-- `3-11` Coup calme (quiet move).
+Les leçons 7 à 11 complètent le plan d'après Lichess Practice (tactiques fondamentales et thèmes de puzzles).
 
-### Chapitre 4 — Reconnaître les mats (5 leçons, 33 exercices) — fait
+### Chapitre 4 — Reconnaître les mats (8 leçons, 56 exercices) — fait
 1. Les mats avec peu de pièces : dame et tour — 8 exercices
 2. Deux tours, deux fous, fou + cavalier — 7 exercices
 3. Mat du couloir et mat étouffé — 5 exercices
 4. Les mats classiques : berger, imbécile, Boden, Anastasie, arabe, épaulette, échec double — 7 exercices
 5. Pièges : ce n'est pas mat — 6 exercices
+6. Autres mats nommés : Balestra, Blind Swine, Corner, Double bishop, Dovetail, Hook, Kill box, Pillsbury, Morphy, Opera, Swallow's tail, Triangle, Vuković — 13 exercices
+7. Méthode Roi + Fou + Cavalier : forcer le roi dans le coin de la couleur du fou, rétrécir la boîte et éviter le pat — 5 exercices
+8. Mats de pièces difficiles (Piece Checkmates II) : plusieurs pièces, mats en 1 à solution unique — 5 exercices
 
-**À ajouter (priorité haute, d'après Lichess Practice Checkmates et les thèmes de puzzles) :**
-- `4-6` Autres mats nommés : Balestra, Blind Swine, Corner, Double bishop, Dovetail, Hook, Kill box, Pillsbury, Morphy, Opera, Swallow's tail, Triangle, Vuković.
-- `4-7` Méthode Roi + Fou + Cavalier : apprendre à forcer le roi dans le coin de la couleur du fou, pas seulement reconnaître la position finale (Lichess : Knight & Bishop Mate).
-- `4-8` Mats de pièces difficiles (Piece Checkmates II) : plusieurs pièces, mats en 1 à 2 coups.
+Les leçons 6 à 8 complètent le plan d'après Lichess Practice Checkmates et les thèmes de puzzles.
 
 ### Chapitre 5 — Fabriquer et générer un mat (4 leçons, 16 exercices) — fait
 1. Ajouter la pièce manquante — 4 exercices
@@ -148,14 +148,14 @@ Analyse faite le 27 décembre 2026 à partir de `lichess.org/learn`, `lichess.or
 - Mats de base et classiques listés au chapitre 4, pièges et mat en 1.
 
 ### Manques identifiés et intégrés au plan ci-dessus
-- **Priorité haute** : leçons `1-9`, `1-10`, `3-7` à `3-11`, `4-6` à `4-8`.
+- **Priorité haute** : faite — leçons `1-9`, `1-10`, `3-7` à `3-11`, `4-6` à `4-8` intégrées dans les chapitres existants.
 - **Priorité moyenne** : chapitres 10 et 11.
 - **Priorité basse** : module d'ouvertures nommées ; thèmes de puzzles à intégrer progressivement (attaque sur f2/f7, roi exposé, attaque à l'aile roi/dame, sacrifice, pion avancé, coup collinéaire).
 - **Outils** : section « À venir côté entraînement » ci-dessus.
 
 ## Feuille de route
 
-1. **Lot A — compléments priorité haute** : ajouter les leçons 1-9, 1-10, 3-7 à 3-11, 4-6 à 4-8 avec exercices vérifiés.
+1. **Lot A — compléments priorité haute** : fait (leçons 1-9, 1-10, 3-7 à 3-11, 4-6 à 4-8 avec exercices vérifiés).
 2. **Lot B — tactiques avancées** : créer le chapitre 10.
 3. **Lot C — finales de pions et de tours** : créer le chapitre 11, avec exercices multi-coups contre ordinateur.
 4. **Lot D — entraînement** : répétition espacée, difficulté adaptative, défi du jour, coordinate trainer, import Lichess CC0.
@@ -168,6 +168,6 @@ Analyse faite le 27 décembre 2026 à partir de `lichess.org/learn`, `lichess.or
 - réponses QCM dans la liste, coups UCI légaux, cases valides ;
 - classement échec/mat/pat du chapitre 2 et des 33 positions du chapitre 4 ;
 - solutions de mat en 1 du chapitre 6 : coup légal qui donne échec et mat, solution unique ;
-- couverture du plan pour les 9 chapitres actuels (`tests/plan-coverage.test.ts`), à étendre à chaque nouveau lot ;
+- couverture du plan pour les 9 chapitres actuels (59 leçons, 248 exercices), dont les 13 mats nommés et les 5 mats de pièces difficiles à solution unique (`tests/plan-coverage.test.ts`), à étendre à chaque nouveau lot ;
 - profils, avatars, route et progression ;
 - générateur et symétries.

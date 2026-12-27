@@ -4,12 +4,12 @@ PWA statique pour apprendre les échecs aux enfants : leçons courtes, échiquie
 
 ## État actuel : 9 chapitres
 
-Le découpage complet et les objectifs pédagogiques sont dans **[PLAN.md](PLAN.md)**, avec les compléments issus de Lichess (chapitres 10 et 11, leçons à ajouter aux chapitres 1, 3 et 4). État actuel : **9 chapitres, 49 leçons, 197 exercices**, tous illustrés par un échiquier et validés par `chess.js`.
+Le découpage complet et les objectifs pédagogiques sont dans **[PLAN.md](PLAN.md)**, avec les compléments issus de Lichess (chapitres 10 et 11 à venir, ajouts aux chapitres 1, 3 et 4 intégrés). État actuel : **9 chapitres, 59 leçons, 248 exercices**, tous illustrés par un échiquier et validés par `chess.js`.
 
-- **Chapitre 1 — Le plateau et les pièces** (8 leçons, 26 exercices)
+- **Chapitre 1 — Le plateau et les pièces** (10 leçons, 34 exercices)
 - **Chapitre 2 — Les règles spéciales** (5 leçons, 18 exercices)
-- **Chapitre 3 — Échec, défense et tactiques de base** (6 leçons, 22 exercices)
-- **Chapitre 4 — Reconnaître les mats** (5 leçons, 33 exercices, les 33 positions vérifiées du catalogue)
+- **Chapitre 3 — Échec, défense et tactiques de base** (11 leçons, 42 exercices)
+- **Chapitre 4 — Reconnaître les mats** (8 leçons, 56 exercices : les 33 positions vérifiées du catalogue, 13 mats nommés, la méthode Roi + Fou + Cavalier et 5 mats de pièces difficiles à solution unique)
 - **Chapitre 5 — Fabriquer et générer un mat** (4 leçons, 16 exercices)
 - **Chapitre 6 — Trouver le mat en 1** (5 leçons, 20 exercices, solution unique vérifiée)
 - **Chapitre 7 — Stratégie et plan de jeu** (6 leçons, 22 exercices)
@@ -94,7 +94,7 @@ public/                 icônes et favicon
 
 ## Ajouter une leçon ou un exercice
 
-Tout le contenu est dans `src/content/chapter1.ts` et `src/content/chapter2.ts`. Un exercice est l'un des trois types :
+Tout le contenu est dans `src/content/chapter1.ts` à `src/content/chapter9.ts`. Un exercice est l'un des trois types :
 
 - `qcm` : `options` et `answer` (index de la bonne réponse), avec un `fen` facultatif pour afficher un échiquier.
 - `move` : `fen`, `answers` (coups UCI acceptés, par exemple `e2e4`, `e1g1`, `b7b8q`), `from` facultatif pour n'autoriser qu'une pièce, `promotion` facultatif.
