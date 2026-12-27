@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2f6f57">
+  <title>Test Piper — Petit Roi</title>
+  <style>
+    :root { --vert: #2f6f57; --creme: #f7f3e9; --jaune: #f0c04a; --texte: #24322d; --carte: #fffdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--creme); color: var(--texte); line-height: 1.5; }
+    main { max-width: 860px; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+    header { margin-bottom: 1.2rem; }
+    .eyebrow { margin: 0 0 .25rem; color: var(--vert); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
+    h1 { margin: 0 0 .4rem; font-size: 1.9rem; line-height: 1.15; }
+    h2 { margin: 0 0 .2rem; font-size: 1.2rem; }
+    p { margin: .45rem 0; }
+    .card { background: var(--carte); border: 1px solid #dfd7c4; border-radius: 16px; padding: 1rem; margin: .9rem 0; box-shadow: 0 2px 8px rgba(47,111,87,.06); }
+    .sample-text { border-left: 4px solid var(--jaune); padding-left: .75rem; margin: .6rem 0; font-size: .98rem; }
+    .voice { display: grid; gap: .4rem; }
+    .voice-head { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+    .tag { display: inline-block; background: #e7f1ec; color: var(--vert); border-radius: 999px; padding: .12rem .55rem; font-size: .78rem; font-weight: 700; }
+    .meta { color: #5e6d66; font-size: .85rem; }
+    .players { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .6rem; margin-top: .4rem; }
+    .player { background: #f4efe2; border-radius: 10px; padding: .55rem .65rem; }
+    .player strong { display: block; font-size: .82rem; margin-bottom: .25rem; }
+    audio { width: 100%; height: 36px; }
+    .links { margin-top: 1.4rem; font-size: .92rem; }
+    a { color: var(--vert); }
+    .note { font-size: .86rem; color: #5e6d66; }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Prototype audio · Piper 1.9.2</p>
+      <h1>À quoi ressemble Piper&nbsp;?</h1>
+      <p>Quatre voix françaises générées localement avec Piper sur deux vrais textes de la leçon « L’échiquier ». Les fichiers sont des MP3 mono de 64 kbit/s, lus ici avec le lecteur du navigateur.</p>
+    </header>
+
+    <section class="card">
+      <h2>Textes lus</h2>
+      <p class="meta">Introduction de la leçon 1-1</p>
+      <p class="sample-text">L’échiquier a 64 cases : 8 colonnes, de a à h, et 8 rangées, de 1 à 8. On nomme une case avec sa colonne puis sa rangée : la case e4 est dans la colonne e, sur la rangée 4. Quand les Blancs sont en bas, a1 est en bas à gauche et h8 en haut à droite.</p>
+      <p class="meta">Explication de l’exercice 1-1-e2</p>
+      <p class="sample-text">e4 est une case claire. La couleur alterne à chaque case : a1 est foncée, b1 claire, et ainsi de suite.</p>
+    </section>
+
+    <section class="card voice">
+      <div class="voice-head">
+        <h2>Siwis <span class="tag">voix féminine</span></h2>
+        <span class="meta">medium · dataset CC-BY 4.0 · 15,7 s / 6,8 s</span>
+      </div>
+      <div class="players">
+        <div class="player"><strong>Introduction</strong><audio controls preload="none" src="siwis-intro.mp3"></audio></div>
+        <div class="player"><strong>Explication</strong><audio controls preload="none" src="siwis-explication.mp3"></audio></div>
+      </div>
+    </section>
+
+    <section class="card voice">
+      <div class="voice-head">
+        <h2>Gilles <span class="tag">voix masculine</span></h2>
+        <span class="meta">medium · dataset CC0 · 20,4 s / 9,4 s (débit plus lent)</span>
+      </div>
+      <div class="players">
+        <div class="player"><strong>Introduction</strong><audio controls preload="none" src="gilles-intro.mp3"></audio></div>
+        <div class="player"><strong>Explication</strong><audio controls preload="none" src="gilles-explication.mp3"></audio></div>
+      </div>
+    </section>
+
+    <section class="card voice">
+      <div class="voice-head">
+        <h2>UPMC Jessica <span class="tag">voix féminine</span></h2>
+        <span class="meta">medium · dataset CC-BY-SA 4.0 · 16,7 s / 7,7 s</span>
+      </div>
+      <div class="players">
+        <div class="player"><strong>Introduction</strong><audio controls preload="none" src="upmc-jessica-intro.mp3"></audio></div>
+        <div class="player"><strong>Explication</strong><audio controls preload="none" src="upmc-jessica-explication.mp3"></audio></div>
+      </div>
+    </section>
+
+    <section class="card voice">
+      <div class="voice-head">
+        <h2>UPMC Pierre <span class="tag">voix masculine</span></h2>
+        <span class="meta">medium · dataset CC-BY-SA 4.0 · 17,3 s / 7,5 s</span>
+      </div>
+      <div class="players">
+        <div class="player"><strong>Introduction</strong><audio controls preload="none" src="upmc-pierre-intro.mp3"></audio></div>
+        <div class="player"><strong>Explication</strong><audio controls preload="none" src="upmc-pierre-explication.mp3"></audio></div>
+      </div>
+    </section>
+
+    <p class="note">Piper est un moteur TTS local sous GPL-3.0-or-later. Les licences des jeux de données d’entraînement sont indiquées pour chaque voix : Gilles (CC0) est la plus simple à attribuer, Siwis demande une attribution CC-BY, UPMC demande un partage à l’identique CC-BY-SA. Les modèles ne sont pas embarqués dans l’application, seuls ces échantillons le sont.</p>
+    <p class="links"><a href="../">← Retour à l’application Petit Roi</a></p>
+  </main>
+  <script>
+    const audios = document.querySelectorAll('audio');
+    audios.forEach((audio) => audio.addEventListener('play', () => {
+      audios.forEach((other) => { if (other !== audio && !other.paused) other.pause(); });
+    }));
+  </script>
+</body>
+</html>
