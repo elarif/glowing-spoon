@@ -417,7 +417,7 @@ export const chapter1: Chapter = {
       intro: [
         'Une pièce est en prise quand l’adversaire peut la capturer sans rien perdre.',
         'Une pièce est protégée quand une autre pièce de ton camp la défend : si l’adversaire la prend, tu peux reprendre.',
-        'Avant de capturer, regarde toujours ce qui se passe après : prendre une pièce protégée avec une pièce plus précieuse fait perdre des points.',
+        'Avant de capturer, regarde toujours ce qui se passe après : prendre une pièce protégée avec une pièce plus précieuse fait perdre des points, mais prendre une tour protégée avec un fou reste un bon échange.',
       ],
       exercises: [
         {
@@ -454,17 +454,17 @@ export const chapter1: Chapter = {
         {
           id: '1-10-e4',
           kind: 'qcm',
-          prompt: 'Ton fou blanc en c4 peut prendre la tour noire en f7 (5 points), mais le roi noir en e8 protège la tour et reprendrait ton fou (3 points). Est-ce un bon échange ?',
+          prompt: 'Ton fou blanc en c4 peut prendre la tour noire en f7 (5 points), mais le roi noir en e8 reprend ton fou juste après (3 points). Est-ce un bon échange ?',
           fen: '4k3/5r2/8/8/2B5/8/8/6K1 w - - 0 1',
           highlight: ['c4', 'f7', 'e8'],
           options: [
-            'Oui : je gagne 5 points et je perds 3 points, donc +2 points',
+            'Oui : je gagne la tour (5 points) et je perds le fou (3 points), donc +2 points',
             'Non : il ne faut jamais prendre une pièce protégée',
             'Non : je perds ma dame',
           ],
           answer: 0,
-          hint: 'Compare la valeur de la tour et celle du fou.',
-          explanation: 'Un échange est favorable si la pièce gagnée vaut plus que la pièce perdue : 5 − 3 = 2 points gagnés. Attention, ce calcul est bon ici, mais si tu prenais un pion (1 point) avec ta tour (5 points), tu perdrais 4 points.',
+          hint: 'Compare la valeur de la tour et celle du fou, même si le fou est repris.',
+          explanation: 'Oui, c’est un bon échange : même si le roi noir reprend ton fou juste après, tu gagnes une tour (5 points) contre un fou (3 points), soit 5 − 3 = 2 points gagnés. Attention, ce calcul est bon ici, mais si tu prenais un pion (1 point) avec ta tour (5 points), tu perdrais 4 points.',
         },
       ],
     },
