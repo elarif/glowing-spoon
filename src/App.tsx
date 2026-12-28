@@ -9,9 +9,7 @@ import { LessonView } from './components/LessonView';
 import { ProfilesView } from './components/ProfilesView';
 import { Avatar } from './components/Avatar';
 import { DefisView } from './components/DefisView';
-
-const UPDATE_HINT = 'Double-clique pour mettre à jour l’application';
-const UPDATE_HINT_TOUCH = 'Touche pour mettre à jour l’application';
+import { HelpView } from './components/HelpView';
 
 export function App() {
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
@@ -24,7 +22,6 @@ export function App() {
   const [updating, setUpdating] = useState(false);
   const [updateMessage, setUpdateMessage] = useState<string | null>(null);
   const updateTimer = useRef<number | undefined>(undefined);
-  const touch = window.matchMedia?.('(pointer: coarse)')?.matches ?? false;
 
   useEffect(() => {
     const onHash = () => {
@@ -94,9 +91,22 @@ export function App() {
   }
 
   const stars = activeProfile ? totalStars(activeProfile.progress) : 0;
+  const initials = activeProfile
+    ? activeProfile.name.trim().split(/\s+/).map((part) => part[0]).slice(0, 2).join('').toUpperCase()
+    : '';
+  const currentSection =
+    route.name === 'defis'
+      ? 'defis'
+      : route.name === 'home' || route.name === 'chapter' || route.name === 'lesson'
+        ? 'home'
+        : '';
 
   let content;
-  if (route.name === 'defis' && activeProfile) {
+  if (route.name === 'help') {
+    content = (
+      <HelpView commit={__COMMIT__} updating={updating} updateMessage={updateMessage} onUpdate={updateApp} />
+    );
+  } else if (route.name === 'defis' && activeProfile) {
     content = <DefisView />;
   } else if (route.name === 'profiles' || !activeProfile) {
     content = <ProfilesView state={profilesState} onChange={applyProfiles} />;
@@ -105,7 +115,7 @@ export function App() {
     content = chapter ? (
       <ChapterView chapter={chapter} progress={activeProfile.progress} />
     ) : (
-      <HomeView progress={activeProfile.progress} />
+      <HomeView profile={activeProfile} />
     );
   } else if (route.name === 'lesson') {
     const found = findLesson(route.lessonId);
@@ -114,6 +124,10 @@ export function App() {
         key={`${activeProfile.id}-${found.lesson.id}`}
         chapter={found.chapter}
         lesson={found.lesson}
+        profileId={activeProfile.id}
+        profileName={activeProfile.name}
+        profileAvatar={activeProfile.avatar}
+        bestStars={activeProfile.progress.lessons[found.lesson.id]?.stars ?? 0}
         onComplete={(lessonStars) => {
           setProfilesState((prev) => {
             const next = recordLessonForProfile(prev, activeProfile.id, found.lesson.id, lessonStars);
@@ -123,19 +137,17 @@ export function App() {
         }}
       />
     ) : (
-      <HomeView progress={activeProfile.progress} />
+      <HomeView profile={activeProfile} />
     );
   } else {
-    content = <HomeView progress={activeProfile.progress} />;
+    content = <HomeView profile={activeProfile} />;
   }
-
-  const updateHint = touch ? UPDATE_HINT_TOUCH : UPDATE_HINT;
 
   return (
     <>
       <header class="site-header">
         <div class="site-header-inner">
-          <a class="brand" href="#/">
+          <a class="brand" href="#/" aria-label="Petit Roi — Accueil">
             <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
               <rect width="64" height="64" rx="13" fill="#2f6f57" />
               <path d="M12 45h40v8H12z" fill="#f7f3e9" />
@@ -144,21 +156,27 @@ export function App() {
               <circle cx="32" cy="15" r="4.5" fill="#f0c04a" />
               <circle cx="47" cy="20" r="4" fill="#f0c04a" />
             </svg>
-            <span>Petit Roi</span>
+            <span class="brand-text">Petit Roi</span>
           </a>
           {activeProfile && (
             <>
               <nav aria-label="Navigation principale">
-                <a href="#/">Accueil</a>
-                <a href="#/defis">Défis</a>
+                <a href="#/" aria-current={currentSection === 'home' ? 'page' : undefined}>Accueil</a>
+                <a href="#/defis" aria-current={currentSection === 'defis' ? 'page' : undefined}>Défis</a>
               </nav>
-              <div class="stars-chip" title="Étoiles gagnées">★ {stars}</div>
+              <div class="stars-chip" title="Étoiles gagnées" aria-label={`${stars} étoiles gagnées`}>★ {stars}</div>
             </>
           )}
           {activeProfile && (
-            <a class="profile-chip" href="#/profils" title="Changer de profil">
+            <a
+              class="profile-chip"
+              href="#/profils"
+              title={`Changer de profil (${activeProfile.name})`}
+              aria-label={`Changer de profil (${activeProfile.name})`}
+            >
               <Avatar config={activeProfile.avatar} size={30} />
               <span class="profile-chip-name">{activeProfile.name}</span>
+              <span class="profile-chip-initial" aria-hidden="true">{initials}</span>
             </a>
           )}
         </div>
@@ -166,28 +184,8 @@ export function App() {
       <main class="container">{content}</main>
       <footer class="site-footer">
         <p>
-          Petit Roi · apprendre les échecs dès 8 ans · fonctionne hors ligne ·{' '}
-          <a href="https://github.com/elarif/glowing-spoon">code source</a> (GPL-3.0-or-later) ·{' '}
-          <button
-            type="button"
-            class="commit-button"
-            title={updateHint}
-            aria-label={`commit ${__COMMIT__} — ${updateHint}`}
-            disabled={updating}
-            onClick={(event) => {
-              if (event.detail === 0 || touch) updateApp();
-            }}
-            onDblClick={updateApp}
-          >
-            commit {__COMMIT__}
-          </button>
-          {updateMessage && (
-            <span class="version-status" role="status">
-              {updateMessage}
-            </span>
-          )}
+          Petit Roi · apprendre les échecs dès 8 ans · <a href="#/aide">Aide et à propos</a>
         </p>
-        <p>Échiquiers : Chessground (Lichess, GPL-3.0-or-later), pièces cburnett.</p>
       </footer>
     </>
   );

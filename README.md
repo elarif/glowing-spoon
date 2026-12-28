@@ -24,7 +24,7 @@ Autres fonctionnalités :
 - Trois types d'exercices : QCM, déplacement d'une pièce sur l'échiquier, clic sur une case.
 - **Profils locaux** : plusieurs enfants sur le même appareil, chacun avec son avatar et sa progression séparée.
 - Étoiles par leçon (3 si aucune erreur, 2 pour une erreur, 1 sinon) et progression sauvegardée dans le navigateur.
-- PWA installable et hors ligne, mise à jour par double-clic sur le commit en pied de page.
+- PWA installable et hors ligne, avec un bouton « Mettre à jour l’application » dans la page Aide et à propos.
 
 ## Démarrer
 
@@ -47,10 +47,10 @@ npm run preview   # sert dist/, http://localhost:4173/glowing-spoon/
 
 ## Mise à jour de l'application
 
-L'identifiant `commit <sha>` en bas de page est injecté au moment du build par `vite.config.ts` : `GITHUB_SHA` sur GitHub Actions, sinon le hash court du dépôt local. Le service worker est enregistré manuellement avec `updateViaCache: 'none'` et un nouveau build change son precache.
+L'identifiant `commit <sha>` est injecté au moment du build par `vite.config.ts` : `GITHUB_SHA` sur GitHub Actions, sinon le hash court du dépôt local. Le service worker est enregistré manuellement avec `updateViaCache: 'none'` et un nouveau build change son precache.
 
-- **Double-cliquer sur `commit …`** (ou un simple toucher sur écran tactile) force `registration.update()`, attend le nouveau service worker puis recharge la page. Sans nouvelle version, la page est simplement rechargée. Un message « Mise à jour en cours… » s'affiche, ou « Mise à jour impossible. Vérifie ta connexion. » en cas d'échec.
-- Comme GitHub Pages met parfois quelques minutes à publier, le double-clic sert à récupérer immédiatement la dernière version une fois le déploiement terminé.
+- Dans **Aide et à propos** (`#/aide`), le bouton **« Mettre à jour l’application »** force `registration.update()`, attend le nouveau service worker puis recharge la page. Sans nouvelle version, la page est simplement rechargée. Un message « Mise à jour en cours… » s’affiche, ou « Mise à jour impossible. Vérifie ta connexion. » en cas d’échec.
+- Comme GitHub Pages met parfois quelques minutes à publier, ce bouton sert à récupérer immédiatement la dernière version une fois le déploiement terminé.
 
 ## Déploiement sur GitHub Pages
 
@@ -83,9 +83,11 @@ src/
     HomeView.tsx        accueil, chapitres, progression
     ChapterView.tsx     liste des leçons d'un chapitre
     LessonView.tsx      exercices, correction, étoiles
+    HelpView.tsx        aide, infos parents et mise à jour de l’application
   lib/chess.ts          aides chess.js : coups légaux, application d'un coup UCI, échec/mat/pat
   lib/generator.ts      générateur « mat ou pas » et « mat en 1 » par symétries légales
   state/progress.ts     étoiles par leçon (fonctions de base)
+  state/lessonDraft.ts  brouillon de reprise d’une leçon en cours
   state/profiles.ts     profils locaux et progression par profil
 tests/content.test.ts   vérifie les FEN, les réponses et les règles
 tests/plan-coverage.test.ts   vérifie la couverture des 11 chapitres et les solutions

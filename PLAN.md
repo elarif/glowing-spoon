@@ -123,7 +123,7 @@ Pour les enfants qui jouent déjà des parties : Italienne, Espagnole, Sicilienn
 
 - **Profils locaux** : plusieurs enfants par appareil, progression séparée par profil, migration de l'ancienne progression.
 - **Avatars** : SVG originaux générés localement, 6 pièces × 8 palettes × 4 fonds + générateur aléatoire, libres de droit (GPL-3.0-or-later).
-- **PWA** : manifest, service worker Workbox, hors ligne, mise à jour par double-clic sur le commit en pied de page.
+- **PWA** : manifest, service worker Workbox, hors ligne, mise à jour explicite depuis la page Aide et à propos.
 - **Échiquiers** : Chessground, toutes les questions illustrées par un échiquier, cases clés surlignables.
 - **Défis aléatoires** : générateur « mat ou pas » et « mat en 1 » à partir des motifs vérifiés, avec symétries légales.
 - **Données** : contenu statique validé par `chess.js` dans les tests (FEN, légalité des coups, mat/pat, solutions de mat en 1).

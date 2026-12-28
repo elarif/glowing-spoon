@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
 import { allExercises, chapters, findLesson, nextLessonAfter } from '../src/content';
-import { applyUci, legalDests, positionInfo, sanToUci, turnColorFromFen } from '../src/lib/chess';
+import { applyUci, describePosition, describeSquare, legalDests, positionInfo, sanToUci, squareFromPoint, turnColorFromFen } from '../src/lib/chess';
 import { parseHash } from '../src/router';
 import { loadProgress, recordLesson, totalStars } from '../src/state/progress';
 
@@ -98,6 +98,24 @@ describe('outils chess.js', () => {
     expect(turnColorFromFen('rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2')).toBe('black');
   });
 
+  it('retrouve la case cliquée à partir du rectangle live, même après scroll', () => {
+    const rect = { left: 100, top: 200, width: 320, height: 320 };
+    expect(squareFromPoint(rect, 100 + 4.5 * 40, 200 + 4.5 * 40, 'white')).toBe('e4');
+    const scrolled = { ...rect, top: 480 };
+    expect(squareFromPoint(scrolled, 100 + 4.5 * 40, 480 + 4.5 * 40, 'white')).toBe('e4');
+    expect(squareFromPoint(rect, 100 + 6.5 * 40, 200 + 0.5 * 40, 'black')).toBe('b1');
+    expect(squareFromPoint(rect, 99, 200)).toBeNull();
+  });
+
+  it('décrit les cases et la position pour les lecteurs d’écran', () => {
+    const fen = '4k3/8/8/8/8/8/4P3/4K3 w - - 0 1';
+    expect(describeSquare(fen, 'e2')).toBe('Case e2, pion blanc.');
+    expect(describeSquare(fen, 'e4')).toBe('Case e4, vide.');
+    expect(describePosition(fen)).toContain('Trait aux Blancs');
+    expect(describePosition(fen)).toContain('roi e1');
+    expect(describePosition(fen)).toContain('roi e8');
+  });
+
   it('applique un coup UCI', () => {
     const r = applyUci('4k3/8/8/8/8/8/8/4K1N1 w - - 0 1', 'g1f3');
     expect(r.san).toBe('Nf3');
@@ -122,5 +140,6 @@ describe('progression et routage', () => {
     expect(parseHash('#/lecon/1-3')).toEqual({ name: 'lesson', lessonId: '1-3' });
     expect(parseHash('#/profils')).toEqual({ name: 'profiles' });
     expect(parseHash('#/defis')).toEqual({ name: 'defis' });
+    expect(parseHash('#/aide')).toEqual({ name: 'help' });
   });
 });

@@ -1,51 +1,67 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Board } from './Board';
+import { Avatar } from './Avatar';
 import type { Chapter, Lesson } from '../content/types';
+import type { AvatarConfig } from '../avatars';
 import { nextLessonAfter } from '../content';
 import { applyUci, legalDests } from '../lib/chess';
+import { clearLessonDraft, loadLessonDraft, saveLessonDraft } from '../state/lessonDraft';
 
 interface LessonViewProps {
   chapter: Chapter;
   lesson: Lesson;
+  profileId: string;
+  profileName: string;
+  profileAvatar: AvatarConfig;
+  bestStars?: number;
   onComplete: (stars: number) => void;
 }
 
 type Feedback = { kind: 'ok' | 'bad'; text: string } | null;
 
-function starsText(stars: number): string {
-  return '★'.repeat(stars) + '☆'.repeat(3 - stars);
-}
-
-export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
+export function LessonView({
+  chapter,
+  lesson,
+  profileId,
+  profileName,
+  profileAvatar,
+  bestStars = 0,
+  onComplete,
+}: LessonViewProps) {
   const total = lesson.exercises.length;
-  const [step, setStep] = useState(0);
+  const [initialDraft] = useState(() => loadLessonDraft(profileId, lesson.id));
+  const [step, setStep] = useState(() => {
+    if (initialDraft && initialDraft.step > 0 && initialDraft.step < total) return initialDraft.step;
+    return 0;
+  });
   const [solved, setSolved] = useState(false);
-  const [mistakes, setMistakes] = useState(0);
+  const [mistakes, setMistakes] = useState(initialDraft?.mistakes ?? 0);
   const [feedback, setFeedback] = useState<Feedback>(null);
   const [hintVisible, setHintVisible] = useState(false);
   const [wrongOptions, setWrongOptions] = useState<number[]>([]);
+  const [wrongSquares, setWrongSquares] = useState<string[]>([]);
+  const [wrongMoves, setWrongMoves] = useState<string[]>([]);
   const [selectedSquare, setSelectedSquare] = useState<string | null>(null);
   const [resetKey, setResetKey] = useState(0);
   const [boardFen, setBoardFen] = useState<string | undefined>(undefined);
   const [finished, setFinished] = useState(false);
   const [finalStars, setFinalStars] = useState(0);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const hintRef = useRef<HTMLParagraphElement>(null);
+  const whyRef = useRef<HTMLDivElement>(null);
 
   const exercise = lesson.exercises[step];
 
   useEffect(() => {
-    setStep(0);
-    setMistakes(0);
-    setFinished(false);
-    setFinalStars(0);
-  }, [lesson.id]);
-
-  useEffect(() => {
     const ex = lesson.exercises[step];
+    if (!ex) return;
     setBoardFen(ex.fen);
     setSolved(false);
     setFeedback(null);
     setHintVisible(false);
     setWrongOptions([]);
+    setWrongSquares([]);
+    setWrongMoves([]);
     setSelectedSquare(null);
     setResetKey((k) => k + 1);
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -54,6 +70,17 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
   useEffect(() => {
     if (finished) window.scrollTo({ top: 0, behavior: 'auto' });
   }, [finished]);
+
+  useEffect(() => {
+    if (finished) return;
+    saveLessonDraft(profileId, lesson.id, { step, mistakes });
+  }, [profileId, lesson.id, step, mistakes, finished]);
+
+  useEffect(() => {
+    if (solved) whyRef.current?.scrollIntoView({ block: 'nearest' });
+    else if (hintVisible) hintRef.current?.scrollIntoView({ block: 'nearest' });
+    else if (feedback) feedbackRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [solved, hintVisible, feedback]);
 
   const moveInfo = useMemo(() => {
     if (!exercise || exercise.kind !== 'move') return null;
@@ -89,7 +116,10 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
       (a) => a === base || (a.startsWith(base) && a.length === 5 && a[4] === promotion),
     );
     if (!answer) {
-      wrong('Ce n’est pas le coup demandé. Réessaie !');
+      if (!wrongMoves.includes(base)) {
+        setWrongMoves((w) => [...w, base]);
+        wrong('Ce n’est pas le coup demandé. Réessaie !');
+      }
       setBoardFen(exercise.fen);
       setResetKey((k) => k + 1);
       return;
@@ -110,7 +140,8 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
     setSelectedSquare(sq);
     if (exercise.answers.includes(sq)) {
       good('Bravo, c’est la bonne case !');
-    } else {
+    } else if (!wrongSquares.includes(sq)) {
+      setWrongSquares((w) => [...w, sq]);
       wrong('Ce n’est pas la bonne case. Réessaie !');
     }
   }
@@ -122,14 +153,28 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
       return;
     }
     const stars = mistakes === 0 ? 3 : mistakes === 1 ? 2 : 1;
+    clearLessonDraft(profileId, lesson.id);
     setFinalStars(stars);
     setFinished(true);
     onComplete(stars);
   }
 
+  function goPrev() {
+    if (step > 0) setStep((s) => s - 1);
+  }
+
   function restart() {
+    clearLessonDraft(profileId, lesson.id);
     setStep(0);
     setMistakes(0);
+    setSolved(false);
+    setFeedback(null);
+    setHintVisible(false);
+    setWrongOptions([]);
+    setWrongSquares([]);
+    setWrongMoves([]);
+    setSelectedSquare(null);
+    setBoardFen(lesson.exercises[0]?.fen);
     setFinished(false);
     setFinalStars(0);
     setResetKey((k) => k + 1);
@@ -137,32 +182,66 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
 
   const nextLesson = nextLessonAfter(lesson.id);
   const chapterHref = `#/chapitre/${chapter.number}`;
+  const recordStars = Math.max(bestStars, finalStars);
 
   if (finished) {
+    const recordNote =
+      recordStars > finalStars
+        ? `Ton record de ${recordStars} étoiles est conservé.`
+        : bestStars > 0
+          ? `Record personnel : ${recordStars} étoile${recordStars > 1 ? 's' : ''}.`
+          : '';
     return (
       <section class="lesson">
         <div class="breadcrumb">
-          <a href={chapterHref}>← Chapitre {chapter.number} : {chapter.title}</a>
+          <a href={chapterHref} aria-label={`Retour au chapitre ${chapter.number} : ${chapter.title}`}>← Chapitre {chapter.number}</a>
         </div>
         <div class="completion card">
-          <div class="big-stars" aria-label={`${finalStars} étoiles sur 3`}>{starsText(finalStars)}</div>
-          <h1>Leçon terminée !</h1>
+          <div class="completion-avatar">
+            <Avatar config={profileAvatar} size={84} />
+          </div>
+          <p class="completion-name">Bravo, {profileName}&nbsp;!</p>
+          <div
+            class="big-stars"
+            aria-label={`${finalStars} étoiles sur 3 cette fois${recordStars > finalStars ? `, record de ${recordStars} étoiles conservé` : ''}`}
+          >
+            {[0, 1, 2].map((i) => (
+              <span
+                key={i}
+                class={`star ${i < finalStars ? 'filled' : 'empty'}`}
+                style={{ animationDelay: `${i * 90}ms` }}
+                aria-hidden="true"
+              >
+                {i < finalStars ? '★' : '☆'}
+              </span>
+            ))}
+          </div>
+          <h1>Leçon terminée&nbsp;!</h1>
           <p class="lead">
-            {finalStars === 3
-              ? 'Sans aucune erreur, parfait !'
-              : finalStars === 2
-                ? 'Très bien ! Encore un petit effort pour les 3 étoiles.'
-                : 'Leçon terminée. Rejoue-la pour gagner plus d’étoiles.'}
+            {recordStars > finalStars
+              ? `${finalStars} étoile${finalStars > 1 ? 's' : ''} cette fois. ${recordNote}`
+              : finalStars === 3
+                ? 'Sans aucune erreur, parfait\u00a0!'
+                : finalStars === 2
+                  ? 'Très bien\u00a0! Encore un petit effort pour les 3 étoiles.'
+                  : 'Leçon terminée. Rejoue-la pour gagner plus d’étoiles.'}
           </p>
-          <div class="actions">
-            {nextLesson && (
+          <p class="completion-recap">
+            <strong>{lesson.title}</strong> · {lesson.summary}
+          </p>
+          <div class="actions completion-primary">
+            {nextLesson ? (
               <a class="btn primary" href={`#/lecon/${nextLesson.lesson.id}`}>
                 Leçon suivante : {nextLesson.lesson.title}
               </a>
+            ) : (
+              <a class="btn primary" href="#/">Retour à l’accueil</a>
             )}
+          </div>
+          <div class="completion-secondary">
             <button type="button" class="btn" onClick={restart}>Refaire la leçon</button>
             <a class="btn" href={chapterHref}>Retour au chapitre</a>
-            <a class="btn" href="#/">Accueil</a>
+            {nextLesson && <a class="btn" href="#/">Accueil</a>}
           </div>
         </div>
       </section>
@@ -175,22 +254,34 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
 
   return (
     <section class="lesson">
-      <div class="breadcrumb">
-        <a href={chapterHref}>← Chapitre {chapter.number} : {chapter.title}</a>
+      <div class="lesson-topline">
+        <div class="breadcrumb">
+          <a href={chapterHref} aria-label={`Retour au chapitre ${chapter.number} : ${chapter.title}`}>← Chapitre {chapter.number}</a>
+        </div>
+        <a class="help-link" href="#/aide">Comment jouer&nbsp;?</a>
       </div>
       <header class="lesson-head">
-        <p class="eyebrow">Leçon {lesson.id} · {lesson.title}</p>
         <h1>{lesson.title}</h1>
       </header>
 
-      {step === 0 && !solved && (
+      {step === 0 && !solved ? (
         <div class="intro card">
           {lesson.intro.map((line, i) => <p key={i}>{line}</p>)}
         </div>
+      ) : (
+        <details class="intro-recap card">
+          <summary>Rappel de la leçon</summary>
+          <div class="intro-body">
+            {lesson.intro.map((line, i) => <p key={i}>{line}</p>)}
+          </div>
+        </details>
       )}
 
       <div class="exercise card">
         <div class="exercise-top">
+          {step > 0 && (
+            <button type="button" class="btn btn-quiet prev-btn" onClick={goPrev}>← Précédent</button>
+          )}
           <span class="pill">Exercice {step + 1} / {total}</span>
           <div class="progress" aria-hidden="true"><div class="progress-fill" style={{ width: `${progress}%` }} /></div>
         </div>
@@ -205,9 +296,9 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
               <Board
                 fen={boardFen ?? exercise.fen}
                 orientation={exercise.orientation ?? 'white'}
-                coords={exercise.coords ?? false}
+                coords={exercise.coords ?? true}
                 highlight={exercise.highlight}
-                mode={exercise.kind === 'move' ? (solved ? 'view' : 'move') : exercise.kind === 'square' ? 'square' : 'view'}
+                mode={exercise.kind === 'move' ? (solved ? 'view' : 'move') : exercise.kind === 'square' ? (solved ? 'view' : 'square') : 'view'}
                 movableColor={moveInfo?.color ?? 'white'}
                 dests={moveInfo?.dests}
                 resetKey={resetKey}
@@ -240,7 +331,7 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
             )}
 
             {exercise.kind === 'move' && !solved && (
-              <p class="tip">Astuce : touche la pièce, puis la case d’arrivée. Tu peux aussi la faire glisser.</p>
+              <p class="tip">Touche la pièce, puis la case d’arrivée. Tu peux aussi la faire glisser.</p>
             )}
 
             {exercise.kind === 'square' && !solved && (
@@ -248,18 +339,18 @@ export function LessonView({ chapter, lesson, onComplete }: LessonViewProps) {
             )}
 
             {feedback && (
-              <div class={`feedback ${feedback.kind}`} aria-live="polite">
+              <div ref={feedbackRef} class={`feedback ${feedback.kind}`} aria-live="polite">
                 {feedback.text}
               </div>
             )}
 
             {!solved && hintVisible && exercise.hint && (
-              <p class="hint">Indice : {exercise.hint}</p>
+              <p ref={hintRef} class="hint">Indice : {exercise.hint}</p>
             )}
 
             {solved && (
-              <div class="why" aria-live="polite">
-                <strong>Pourquoi ?</strong>
+              <div ref={whyRef} class="why" aria-live="polite">
+                <strong>Pourquoi&nbsp;?</strong>
                 <p>{exercise.explanation}</p>
                 <button type="button" class="btn primary" onClick={goNext}>
                   {step + 1 < total ? 'Exercice suivant' : 'Terminer la leçon'}

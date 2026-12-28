@@ -3,7 +3,8 @@ export type Route =
   | { name: 'chapter'; chapterId: string }
   | { name: 'lesson'; lessonId: string }
   | { name: 'profiles' }
-  | { name: 'defis' };
+  | { name: 'defis' }
+  | { name: 'help' };
 
 export function parseHash(hash: string): Route {
   const clean = hash.replace(/^#\/?/, '').replace(/\/+$/, '');
@@ -12,6 +13,7 @@ export function parseHash(hash: string): Route {
   if (parts[0] === 'lecon' && parts[1]) return { name: 'lesson', lessonId: parts[1] };
   if (parts[0] === 'profils') return { name: 'profiles' };
   if (parts[0] === 'defis') return { name: 'defis' };
+  if (parts[0] === 'aide') return { name: 'help' };
   return { name: 'home' };
 }
 

@@ -19,7 +19,6 @@ export function ChapterView({ chapter, progress }: ChapterViewProps) {
       <header class="chapter-head">
         <div class="chapter-number big">{chapter.number}</div>
         <div class="chapter-head-text">
-          <p class="eyebrow">Chapitre {chapter.number}</p>
           <h1>{chapter.title}</h1>
           <p class="lead">{chapter.subtitle}</p>
           <div class="progress" aria-hidden="true"><div class="progress-fill" style={{ width: `${pct}%` }} /></div>
