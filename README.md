@@ -4,7 +4,7 @@ PWA statique pour apprendre les échecs aux enfants : leçons courtes, échiquie
 
 ## État actuel : 11 chapitres
 
-Le découpage complet et les objectifs pédagogiques sont dans **[PLAN.md](PLAN.md)**, avec les compléments issus de Lichess (chapitres 10 et 11 et ajouts aux chapitres 1, 3 et 4 intégrés). État actuel : **11 chapitres, 70 leçons, 293 exercices**, tous illustrés par un échiquier et validés par `chess.js`.
+Le découpage complet et les objectifs pédagogiques sont dans **[PLAN.md](PLAN.md)**, avec les compléments issus de Lichess (chapitres 10 et 11 et ajouts aux chapitres 1, 3 et 4 intégrés). État actuel : **11 chapitres, 70 leçons, 293 exercices**, tous illustrés par un échiquier et validés par `chess.js`. Les idées d’apprentissage et de visualisation à reprendre plus tard (Duolingo, Chessflare, Lichess, répétition espacée) sont rassemblées dans **[IDEES.md](IDEES.md)**.
 
 - **Chapitre 1 — Le plateau et les pièces** (10 leçons, 34 exercices)
 - **Chapitre 2 — Les règles spéciales** (5 leçons, 18 exercices)
