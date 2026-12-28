@@ -3,7 +3,7 @@ import { Chessground } from 'chessground';
 import type { Api } from 'chessground/api';
 import type { Config } from 'chessground/config';
 import type { Key } from 'chessground/types';
-import type { Color } from '../content/types';
+import type { BoardAnnotation, Color } from '../content/types';
 import { describePosition, describeSquare, squareFromPoint, turnColorFromFen } from '../lib/chess';
 
 const FILES = 'abcdefgh';
@@ -25,6 +25,7 @@ export interface BoardProps {
   orientation?: Color;
   coords?: boolean;
   highlight?: string[];
+  annotations?: BoardAnnotation[];
   mode?: 'view' | 'move' | 'square';
   movableColor?: Color;
   dests?: Map<string, string[]>;
@@ -39,6 +40,7 @@ export function Board({
   orientation = 'white',
   coords = true,
   highlight,
+  annotations,
   mode = 'view',
   movableColor = 'white',
   dests,
@@ -63,6 +65,12 @@ export function Board({
     ? Array.from(dests.entries()).map(([from, to]) => `${from}:${to.join(',')}`).sort().join('|')
     : '';
   const highlightKey = (highlight ?? []).join(',');
+  const annotationKey = (annotations ?? []).map((a) => `${a.from}:${a.to ?? ''}:${a.color ?? ''}`).join(',');
+  const drawShapes = (annotations ?? []).map((a) => ({
+    orig: a.from as Key,
+    dest: a.to ? (a.to as Key) : undefined,
+    brush: a.color ?? 'green',
+  }));
 
   useEffect(() => {
     const el = elRef.current;
@@ -79,9 +87,15 @@ export function Board({
       viewOnly: mode !== 'move',
       animation: { enabled: mode === 'move', duration: 180 },
       highlight: { lastMove: true, check: true, custom: customHighlight },
+      drawable: {
+        enabled: false,
+        visible: drawShapes.length > 0,
+        autoShapes: drawShapes,
+        eraseOnClick: false,
+        defaultSnapToValidMove: false,
+      },
       premovable: { enabled: false },
       predroppable: { enabled: false },
-      drawable: { enabled: false },
     };
     if (mode === 'move') {
       config.movable = {
@@ -116,7 +130,7 @@ export function Board({
     };
     // destKey résume dests pour éviter de recréer l'échiquier à chaque rendu
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fen, orientation, highlightKey, mode, movableColor, destKey, resetKey]);
+  }, [fen, orientation, highlightKey, annotationKey, mode, movableColor, destKey, resetKey]);
 
   useEffect(() => {
     const ground = groundRef.current;
@@ -228,8 +242,11 @@ export function Board({
     height: '12.5%',
   };
   const highlighted = highlight && highlight.length > 0 ? ` Cases mises en évidence : ${highlight.join(', ')}.` : '';
-  const position = `Échiquier. ${describePosition(fen)}${highlighted}`;
-  const interactiveLabel = `Échiquier interactif. ${describePosition(fen)}${highlighted} ${describeSquare(fen, focusSq)} Utilise les flèches pour te déplacer et Entrée pour valider.`;
+  const annotated = annotations && annotations.length > 0
+    ? ` Annotations : ${annotations.map((a) => (a.to ? `flèche de ${a.from} vers ${a.to}` : `cercle sur ${a.from}`)).join(', ')}.`
+    : '';
+  const position = `Échiquier. ${describePosition(fen)}${highlighted}${annotated}`;
+  const interactiveLabel = `Échiquier interactif. ${describePosition(fen)}${highlighted}${annotated} ${describeSquare(fen, focusSq)} Utilise les flèches pour te déplacer et Entrée pour valider.`;
 
   return (
     <div class={`board-shell${coords ? '' : ' no-coords'}`}>

@@ -3,6 +3,7 @@ import { Chess } from 'chess.js';
 import { allExercises, chapters, findLesson, nextLessonAfter } from '../src/content';
 import { applyUci, describePosition, describeSquare, legalDests, positionInfo, sanToUci, squareFromPoint, turnColorFromFen } from '../src/lib/chess';
 import { parseHash } from '../src/router';
+import { annotationsForExercise } from '../src/lib/annotations';
 import { loadProgress, recordLesson, totalStars } from '../src/state/progress';
 
 const files = 'abcdefgh';
@@ -26,6 +27,11 @@ describe('contenu des chapitres', () => {
       expect(ex.fen, `${ex.id} doit avoir un échiquier`).toBeTruthy();
       expect(() => new Chess(ex.fen!), `${ex.id} FEN`).not.toThrow();
       for (const sq of ex.highlight ?? []) expect(squareOk(sq), `${ex.id} highlight ${sq}`).toBe(true);
+      for (const a of ex.annotations ?? []) {
+        expect(squareOk(a.from), `${ex.id} annotation from ${a.from}`).toBe(true);
+        if (a.to) expect(squareOk(a.to), `${ex.id} annotation to ${a.to}`).toBe(true);
+        expect(['green', 'red', 'blue', 'yellow']).toContain(a.color ?? 'green');
+      }
       if (ex.kind === 'qcm') {
         expect(ex.options.length, ex.id).toBeGreaterThanOrEqual(2);
         expect(ex.answer, ex.id).toBeGreaterThanOrEqual(0);
@@ -114,6 +120,16 @@ describe('outils chess.js', () => {
     expect(describePosition(fen)).toContain('Trait aux Blancs');
     expect(describePosition(fen)).toContain('roi e1');
     expect(describePosition(fen)).toContain('roi e8');
+  });
+
+  it('génère les annotations des exercices résolus', () => {
+    const moveEx = allExercises().find((e) => e.id === '1-2-e1')!;
+    expect(annotationsForExercise(moveEx, false)).toEqual([]);
+    expect(annotationsForExercise(moveEx, true)).toEqual([{ from: 'e2', to: 'e4', color: 'green' }]);
+    const squareEx = allExercises().find((e) => e.id === '1-1-e1')!;
+    expect(annotationsForExercise(squareEx, true)).toEqual([{ from: 'e4', color: 'green' }]);
+    const qcmEx = allExercises().find((e) => e.id === '1-10-e4')!;
+    expect(annotationsForExercise(qcmEx, true)).toEqual([{ from: 'c4', to: 'f7', color: 'green' }]);
   });
 
   it('applique un coup UCI', () => {

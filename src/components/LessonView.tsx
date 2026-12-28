@@ -5,6 +5,7 @@ import type { Chapter, Lesson } from '../content/types';
 import type { AvatarConfig } from '../avatars';
 import { nextLessonAfter } from '../content';
 import { applyUci, legalDests } from '../lib/chess';
+import { annotationsForExercise } from '../lib/annotations';
 import { clearLessonDraft, loadLessonDraft, saveLessonDraft } from '../state/lessonDraft';
 
 interface LessonViewProps {
@@ -251,6 +252,7 @@ export function LessonView({
   if (!exercise) return null;
   const progress = Math.round(((step + (solved ? 1 : 0)) / total) * 100);
   const hasBoard = Boolean(exercise.fen);
+  const annotations = annotationsForExercise(exercise, solved);
 
   return (
     <section class="lesson">
@@ -298,6 +300,7 @@ export function LessonView({
                 orientation={exercise.orientation ?? 'white'}
                 coords={exercise.coords ?? true}
                 highlight={exercise.highlight}
+                annotations={annotations}
                 mode={exercise.kind === 'move' ? (solved ? 'view' : 'move') : exercise.kind === 'square' ? (solved ? 'view' : 'square') : 'view'}
                 movableColor={moveInfo?.color ?? 'white'}
                 dests={moveInfo?.dests}

@@ -22,6 +22,7 @@ Autres fonctionnalités :
 
 - **Défis aléatoires** (`#/defis`) : générateur de positions « mat ou pas mat ? » et « trouve le mat en 1 » à partir de motifs vérifiés et de symétries légales ; solutions uniques contrôlées par `chess.js`.
 - Trois types d'exercices : QCM, déplacement d'une pièce sur l'échiquier, clic sur une case.
+- Annotations pédagogiques Chessground : flèches pour les coups résolus, cercles pour les cases et annotations explicites sur certains QCM, décrites aussi pour les lecteurs d'écran.
 - **Profils locaux** : plusieurs enfants sur le même appareil, chacun avec son avatar et sa progression séparée.
 - Étoiles par leçon (3 si aucune erreur, 2 pour une erreur, 1 sinon) et progression sauvegardée dans le navigateur.
 - PWA installable et hors ligne, avec un bouton « Mettre à jour l’application » dans la page Aide et à propos.

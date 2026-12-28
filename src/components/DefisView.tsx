@@ -64,6 +64,7 @@ function DefiMatEnUn() {
           dests={moveInfo.dests}
           resetKey={resetKey}
           highlight={hint && !solved ? [puzzle.from] : undefined}
+          annotations={solved ? [{ from: puzzle.from, to: puzzle.to, color: 'green' }] : undefined}
           onMove={onMove}
         />
         <div class="defi-zone">

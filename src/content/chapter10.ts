@@ -159,6 +159,7 @@ export const chapter10: Chapter = {
           fen: 'r1b2rk1/pp3ppp/1qn1p3/3pP3/3P4/2PB1N2/PP3PPP/R1BQ1RK1 w - - 0 1',
           from: 'd3',
           answers: ['d3h7'],
+annotations: [{ from: 'd3', to: 'h7', color: 'green' }],
           hint: 'La diagonale d3-e4-f5-g6-h7 est libre jusqu’au pion h7.',
           explanation: '1.Bxh7+! Kxh7 (ou 1...Kh8 2.Ng5! et l’attaque gagne aussi) 2.Ng5+ Kg8 3.Qh5 : la dame menace Qh7#, protégée par le cavalier g5, et la tour noire f8 bouche la case f8. Si 3...f6, 4.Qh7# est mat ; 3...Rd8 retarde le mat mais ne le sauve pas.',
         },

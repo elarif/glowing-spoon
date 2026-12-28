@@ -157,6 +157,7 @@ export const chapter3: Chapter = {
           fen: '4k3/8/8/4n3/8/8/8/K3R3 w - - 0 1',
           from: 'e1',
           answers: ['e1e5'],
+annotations: [{ from: 'e1', to: 'e8', color: 'blue' }, { from: 'e5', color: 'yellow' }],
           hint: 'La tour blanche peut monter sur la colonne e jusqu’au cavalier noir.',
           explanation:
             'La tour blanche prend le cavalier en e5. Le cavalier ne pouvait pas s’échapper : cloué au roi noir, il n’avait pas le droit de bouger. La tour donne même échec au roi en e8.',
@@ -277,6 +278,7 @@ export const chapter3: Chapter = {
           fen: '4k3/8/3q4/8/4N3/8/8/K3R3 w - - 0 1',
           from: 'e4',
           answers: ['e4d6'],
+annotations: [{ from: 'f6', to: 'e8', color: 'green' }, { from: 'f6', to: 'd7', color: 'green' }],
           hint: 'Le cavalier blanc en e4 peut prendre la dame noire en d6. En partant, il libère la colonne e.',
           explanation:
             'Le cavalier blanc prend la dame noire en d6. En quittant la case e4, il découvre la tour blanche en e1, qui donne échec au roi noir en e8. C’est une attaque à la découverte.',

@@ -352,6 +352,7 @@ h3 { font-size: 1.1rem; margin: 0 0 .2rem; text-wrap: balance; }
 }
 .board.board-clickable { cursor: pointer; }
 .board cg-board { border-radius: 0; }
+.board .cg-shapes { z-index: 8; }
 .board-stage:focus-visible { outline: none; }
 .board-stage:focus-visible .board { outline: 3px solid var(--focus); outline-offset: 3px; }
 .board-kb-focus {

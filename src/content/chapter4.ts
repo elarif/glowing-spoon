@@ -449,6 +449,7 @@ export const chapter4: Chapter = {
           highlight: ['g8', 'e6', 'h6'],
           options: ['Mat Balestra', 'Mat du couloir', 'Mat étouffé'],
           answer: 0,
+annotations: [{ from: 'h5', to: 'f7', color: 'green' }],
           hint: 'Le fou donne l’échec et la dame coupe toutes les fuites autour du roi.',
           explanation: 'Mat Balestra. Le fou blanc en e6 donne l’échec au roi noir en g8 sur la diagonale e6-f7-g8. La dame blanche en h6 coupe les fuites : h7 et h8 sur la colonne h, g7 et f8 en diagonale. Le roi noir ne peut pas prendre le fou, trop loin, et aucune pièce ne peut s’interposer : c’est échec et mat.',
         },

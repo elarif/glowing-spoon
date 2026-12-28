@@ -1,4 +1,11 @@
 export type Color = 'white' | 'black';
+export type AnnotationColor = 'green' | 'red' | 'blue' | 'yellow';
+
+export interface BoardAnnotation {
+  from: string;
+  to?: string;
+  color?: AnnotationColor;
+}
 
 interface ExerciseBase {
   id: string;
@@ -7,6 +14,7 @@ interface ExerciseBase {
   orientation?: Color;
   coords?: boolean;
   highlight?: string[];
+  annotations?: BoardAnnotation[];
   hint?: string;
   explanation: string;
 }
