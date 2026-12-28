@@ -157,5 +157,6 @@ describe('progression et routage', () => {
     expect(parseHash('#/profils')).toEqual({ name: 'profiles' });
     expect(parseHash('#/defis')).toEqual({ name: 'defis' });
     expect(parseHash('#/aide')).toEqual({ name: 'help' });
+    expect(parseHash('#/revisions')).toEqual({ name: 'reviews' });
   });
 });

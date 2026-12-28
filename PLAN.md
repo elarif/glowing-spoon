@@ -129,7 +129,7 @@ Pour les enfants qui jouent déjà des parties : Italienne, Espagnole, Sicilienn
 - **Données** : contenu statique validé par `chess.js` dans les tests (FEN, légalité des coups, mat/pat, solutions de mat en 1).
 - **À venir côté entraînement (d'après Lichess Training)** :
   - exercices multi-coups contre un ordinateur simple, comme Lichess Practice, pour les techniques de finale (Lucena, Philidor, Roi + Fou + Cavalier) ;
-  - répétition espacée des erreurs et difficulté adaptative ;
+  - répétition espacée des erreurs (v1 locale faite : file de révision et boîte de Leitner), difficulté adaptative ;
   - séries, journal et « défi du jour » ;
   - coordinate trainer ;
   - import de la banque de puzzles Lichess CC0 au build pour les thèmes non couverts.
@@ -158,7 +158,7 @@ Analyse faite le 27 décembre 2026 à partir de `lichess.org/learn`, `lichess.or
 1. **Lot A — compléments priorité haute** : fait (leçons 1-9, 1-10, 3-7 à 3-11, 4-6 à 4-8 avec exercices vérifiés).
 2. **Lot B — tactiques avancées** : fait (chapitre 10, 6 leçons, 24 exercices).
 3. **Lot C — finales de pions et de tours** : chapitre 11 fait (5 leçons, 21 exercices à un coup et QCM) ; les exercices multi-coups contre ordinateur restent à faire.
-4. **Lot D — entraînement** : répétition espacée, difficulté adaptative, défi du jour, coordinate trainer, import Lichess CC0.
+4. **Lot D — entraînement** : répétition espacée v1 faite (file d’erreurs et boîte de Leitner) ; difficulté adaptative, défi du jour, coordinate trainer et import Lichess CC0 restent à faire.
 5. **Lot E — optionnel** : module d'ouvertures nommées.
 
 ## Vérification

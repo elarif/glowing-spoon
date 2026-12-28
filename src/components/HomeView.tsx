@@ -3,6 +3,7 @@ import { Avatar } from './Avatar';
 import type { Profile } from '../state/profiles';
 import { totalStars } from '../state/progress';
 import { loadLessonDraft } from '../state/lessonDraft';
+import { countDueReviews } from '../state/reviews';
 
 interface HomeViewProps {
   profile: Profile;
@@ -25,6 +26,7 @@ export function HomeView({ profile }: HomeViewProps) {
   const firstIncomplete = lessons.find((x) => !progress.lessons[x.lesson.id]?.done) ?? lessons[0];
   const doneLessons = lessons.filter((x) => progress.lessons[x.lesson.id]?.done).length;
   const stars = totalStars(progress);
+  const dueCount = countDueReviews(profile.reviews);
   const draft = !progress.lessons[firstIncomplete.lesson.id]?.done
     ? loadLessonDraft(profile.id, firstIncomplete.lesson.id)
     : null;
@@ -58,6 +60,7 @@ export function HomeView({ profile }: HomeViewProps) {
             <div class="actions">
               <a class="btn primary" href={`#/lecon/${firstIncomplete.lesson.id}`}>{actionLabel}</a>
               <a class="btn" href="#/defis">Défis aléatoires</a>
+              {dueCount > 0 && <a class="btn" href="#/revisions">Révisions ({dueCount})</a>}
             </div>
             <p class="hero-stat">
               {doneLessons === 0

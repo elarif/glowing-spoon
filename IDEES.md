@@ -76,6 +76,8 @@ Sources consultées : [chessflare.com/fr](https://chessflare.com/fr) et [la page
 | 8 | Import de puzzles Lichess CC0 au build | Lichess | Moyenne : complète les thèmes | Moyen | Oui, contenu statique |
 | 9 | Bilan de partie, analyse Stockfish, ouvertures | Chessflare | Faible pour le public enfant actuel | Très élevé | Difficile sans moteur / mode de jeu complet |
 
+État au 28 décembre 2026 : la file d’erreurs avec boîte de Leitner est implémentée (`#/revisions`), ainsi qu’un lien d’avis GitHub prérempli par leçon. Les autres idées restent à piocher dans ce backlog.
+
 ## 5. Checklist avant d’ajouter une mécanique
 
 - [ ] Elle aide à comprendre ou mémoriser un motif échiquéen, pas seulement à cliquer.

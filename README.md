@@ -23,6 +23,8 @@ Autres fonctionnalités :
 - **Défis aléatoires** (`#/defis`) : générateur de positions « mat ou pas mat ? » et « trouve le mat en 1 » à partir de motifs vérifiés et de symétries légales ; solutions uniques contrôlées par `chess.js`.
 - Trois types d'exercices : QCM, déplacement d'une pièce sur l'échiquier, clic sur une case.
 - Annotations pédagogiques Chessground : flèches pour les coups résolus, cercles pour les cases et annotations explicites sur certains QCM, décrites aussi pour les lecteurs d'écran.
+- **Révisions** (`#/revisions`) : les exercices ratés sont enregistrés par profil et reviennent selon une boîte de Leitner locale (1, 3, 7, 14 jours), puis sont maîtrisés après plusieurs réussites.
+- **Avis sur une leçon** : un lien préremplit une issue GitHub avec la leçon, l’exercice en cours et la version, sans aucune donnée personnelle.
 - **Profils locaux** : plusieurs enfants sur le même appareil, chacun avec son avatar et sa progression séparée.
 - Étoiles par leçon (3 si aucune erreur, 2 pour une erreur, 1 sinon) et progression sauvegardée dans le navigateur.
 - PWA installable et hors ligne, avec un bouton « Mettre à jour l’application » dans la page Aide et à propos.
@@ -83,17 +85,24 @@ src/
     DefisView.tsx       défis aléatoires (mat en 1, mat ou pas)
     HomeView.tsx        accueil, chapitres, progression
     ChapterView.tsx     liste des leçons d'un chapitre
-    LessonView.tsx      exercices, correction, étoiles
+    ExerciseCard.tsx    carte d’exercice réutilisable (QCM, déplacement, case)
+    LessonView.tsx      leçon, reprise, étoiles et fin de leçon
+    ReviewView.tsx      révision des exercices ratés
     HelpView.tsx        aide, infos parents et mise à jour de l’application
   lib/chess.ts          aides chess.js : coups légaux, application d'un coup UCI, échec/mat/pat
+  lib/annotations.ts    flèches et cercles pédagogiques après résolution
+  lib/feedback.ts       lien prérempli vers une issue GitHub d’avis de leçon
   lib/generator.ts      générateur « mat ou pas » et « mat en 1 » par symétries légales
   state/progress.ts     étoiles par leçon (fonctions de base)
   state/lessonDraft.ts  brouillon de reprise d’une leçon en cours
+  state/reviews.ts      boîte de Leitner et révisions dues
   state/profiles.ts     profils locaux et progression par profil
 tests/content.test.ts   vérifie les FEN, les réponses et les règles
 tests/plan-coverage.test.ts   vérifie la couverture des 11 chapitres et les solutions
 tests/profiles.test.ts  profils, progression et avatars
 tests/generator.test.ts générateur et symétries
+tests/reviews.test.ts   boîte de Leitner et persistance des révisions
+tests/feedback.test.ts  lien d’avis de leçon
 public/                 icônes et favicon
 ```
 

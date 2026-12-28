@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { findChapter, findLesson } from './content';
 import { parseHash, type Route } from './router';
 import { totalStars } from './state/progress';
-import { getActiveProfile, loadProfilesState, recordLessonForProfile, saveProfilesState, type ProfilesState } from './state/profiles';
+import { getActiveProfile, loadProfilesState, recordLessonForProfile, recordMistakeForProfile, recordReviewSuccessForProfile, saveProfilesState, type ProfilesState } from './state/profiles';
 import { HomeView } from './components/HomeView';
 import { ChapterView } from './components/ChapterView';
 import { LessonView } from './components/LessonView';
@@ -10,6 +10,7 @@ import { ProfilesView } from './components/ProfilesView';
 import { Avatar } from './components/Avatar';
 import { DefisView } from './components/DefisView';
 import { HelpView } from './components/HelpView';
+import { ReviewView } from './components/ReviewView';
 
 export function App() {
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
@@ -18,6 +19,22 @@ export function App() {
   const applyProfiles = (next: ProfilesState) => {
     saveProfilesState(next);
     setProfilesState(next);
+  };
+  const recordMistake = (lessonId: string, exerciseId: string) => {
+    if (!activeProfile) return;
+    setProfilesState((prev) => {
+      const next = recordMistakeForProfile(prev, activeProfile.id, lessonId, exerciseId);
+      saveProfilesState(next);
+      return next;
+    });
+  };
+  const recordReviewSuccess = (exerciseId: string) => {
+    if (!activeProfile) return;
+    setProfilesState((prev) => {
+      const next = recordReviewSuccessForProfile(prev, activeProfile.id, exerciseId);
+      saveProfilesState(next);
+      return next;
+    });
   };
   const [updating, setUpdating] = useState(false);
   const [updateMessage, setUpdateMessage] = useState<string | null>(null);
@@ -108,6 +125,8 @@ export function App() {
     );
   } else if (route.name === 'defis' && activeProfile) {
     content = <DefisView />;
+  } else if (route.name === 'reviews' && activeProfile) {
+    content = <ReviewView profile={activeProfile} onMistake={recordMistake} onSuccess={recordReviewSuccess} />;
   } else if (route.name === 'profiles' || !activeProfile) {
     content = <ProfilesView state={profilesState} onChange={applyProfiles} />;
   } else if (route.name === 'chapter') {
@@ -135,6 +154,8 @@ export function App() {
             return next;
           });
         }}
+        onExerciseMistake={(exerciseId) => recordMistake(found.lesson.id, exerciseId)}
+        onExerciseSuccess={recordReviewSuccess}
       />
     ) : (
       <HomeView profile={activeProfile} />
@@ -184,7 +205,7 @@ export function App() {
       <main class="container">{content}</main>
       <footer class="site-footer">
         <p>
-          Petit Roi · apprendre les échecs dès 8 ans · <a href="#/aide">Aide et à propos</a>
+          Petit Roi · apprendre les échecs dès 8 ans · <a href="#/revisions">Révisions</a> · <a href="#/aide">Aide et à propos</a>
         </p>
       </footer>
     </>

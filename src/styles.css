@@ -298,6 +298,9 @@ h3 { font-size: 1.1rem; margin: 0 0 .2rem; text-wrap: balance; }
 .stars { color: var(--or-texte); font-size: 1.15rem; letter-spacing: .05em; white-space: nowrap; }
 
 /* Leçon et exercices */
+.review-empty { padding: 1.2rem 1rem; text-align: center; }
+.review-empty .lead { margin-left: auto; margin-right: auto; }
+.review-empty .actions { justify-content: center; }
 .lesson-head { margin-bottom: .45rem; }
 .lesson-head h1 { margin: 0; font-size: 1.65rem; }
 .intro, .intro-recap { padding: .75rem .95rem; margin-bottom: .75rem; }
@@ -426,6 +429,8 @@ h3 { font-size: 1.1rem; margin: 0 0 .2rem; text-wrap: balance; }
 }
 .why p { margin: .25rem 0 .6rem; font-size: .94rem; max-width: 68ch; }
 .why .btn { margin-top: .1rem; }
+.lesson-feedback { margin: .75rem 0 0; color: var(--doux); font-size: .86rem; text-align: center; }
+.lesson-feedback a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 /* Fin de leçon */
 .completion { padding: 1.5rem 1.2rem; text-align: center; }

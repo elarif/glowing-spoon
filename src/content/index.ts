@@ -25,6 +25,18 @@ export function findLesson(id: string): { chapter: Chapter; lesson: Lesson } | u
   return undefined;
 }
 
+export function findExercise(
+  exerciseId: string,
+): { chapter: Chapter; lesson: Lesson; exercise: Exercise } | undefined {
+  for (const chapter of chapters) {
+    for (const lesson of chapter.lessons) {
+      const exercise = lesson.exercises.find((e) => e.id === exerciseId);
+      if (exercise) return { chapter, lesson, exercise };
+    }
+  }
+  return undefined;
+}
+
 export function countExercises(): number {
   return chapters.reduce((n, c) => n + c.lessons.reduce((m, l) => m + l.exercises.length, 0), 0);
 }

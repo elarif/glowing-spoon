@@ -34,6 +34,7 @@ export function HelpView({ commit, updating, updateMessage, onUpdate }: HelpView
             <li>Deux étoiles avec une erreur, une étoile avec plusieurs erreurs.</li>
             <li>Ton meilleur score est conservé quand tu rejoues une leçon.</li>
             <li>Si tu quittes une leçon en cours, tu la reprends à l’exercice où tu t’étais arrêté.</li>
+            <li>Si tu rates un exercice, il est ajouté aux <a href="#/revisions">révisions</a> et revient plus tard, puis de moins en moins souvent quand tu le réussis.</li>
           </ul>
         </article>
 

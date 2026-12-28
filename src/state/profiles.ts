@@ -1,11 +1,13 @@
 import { withLesson, type Progress } from './progress';
 import { defaultAvatar, normalizeAvatar, type AvatarConfig } from '../avatars';
+import { normalizeReviews, recordReviewMistake, recordReviewSuccess, type Reviews } from './reviews';
 
 export interface Profile {
   id: string;
   name: string;
   avatar: AvatarConfig;
   progress: Progress;
+  reviews: Reviews;
 }
 
 export interface ProfilesState {
@@ -54,6 +56,7 @@ function normalizeProfile(input: unknown): Profile | null {
     name,
     avatar: normalizeAvatar(p.avatar),
     progress: normalizeProgress(p.progress),
+    reviews: normalizeReviews(p.reviews),
   };
 }
 
@@ -104,6 +107,7 @@ export function loadProfilesState(): ProfilesState {
       name: 'Joueur 1',
       avatar: defaultAvatar(),
       progress: legacy,
+      reviews: {},
     };
     const state: ProfilesState = { profiles: [profile], activeId: profile.id };
     saveProfilesState(state);
@@ -122,6 +126,7 @@ export function addProfile(state: ProfilesState, name: string, avatar: AvatarCon
     name: name.trim().slice(0, 24) || 'Joueur',
     avatar: normalizeAvatar(avatar),
     progress: emptyProgress(),
+    reviews: {},
   };
   return { state: { profiles: [...state.profiles, profile], activeId: profile.id }, profile };
 }
@@ -165,6 +170,35 @@ export function recordLessonForProfile(
     ...state,
     profiles: state.profiles.map((p) =>
       p.id === profileId ? { ...p, progress: withLesson(p.progress, lessonId, stars) } : p,
+    ),
+  };
+}
+
+export function recordMistakeForProfile(
+  state: ProfilesState,
+  profileId: string,
+  lessonId: string,
+  exerciseId: string,
+  now = Date.now(),
+): ProfilesState {
+  return {
+    ...state,
+    profiles: state.profiles.map((p) =>
+      p.id === profileId ? { ...p, reviews: recordReviewMistake(p.reviews, lessonId, exerciseId, now) } : p,
+    ),
+  };
+}
+
+export function recordReviewSuccessForProfile(
+  state: ProfilesState,
+  profileId: string,
+  exerciseId: string,
+  now = Date.now(),
+): ProfilesState {
+  return {
+    ...state,
+    profiles: state.profiles.map((p) =>
+      p.id === profileId ? { ...p, reviews: recordReviewSuccess(p.reviews, exerciseId, now) } : p,
     ),
   };
 }
